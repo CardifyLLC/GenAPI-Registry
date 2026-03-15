@@ -1,0 +1,313 @@
+slug: together-ai
+name: Together AI
+description: AI inference platform providing fast and affordable access to leading open-source models including FLUX and SDXL
+  for image generation, with free starter credits.
+website: https://together.ai
+docs_url: https://docs.together.ai/docs/images-overview
+api_base_url: https://api.together.xyz
+status: active
+category: aggregator
+auth_method: bearer
+social:
+  twitter: https://x.com/togethercompute
+  discord: https://discord.gg/6ZVDU8tTD4
+  github: https://github.com/togethercomputer
+  blog: https://together.ai/blog
+  changelog: null
+  youtube: null
+  reddit: null
+free_tier:
+  available: true
+  details: Up to $100 in free credits on signup for new accounts; no free trial without credits since July 2025; minimum $5
+    credit purchase required after free credits
+  credits: 100
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: Together AI offers competitive per-image prices. Pricing for FLUX models (except pro) is per megapixel based on output
+    size and steps. Uses Bearer token auth. Verify current pricing at together.ai/pricing.
+models:
+- slug: flux-1-schnell
+  name: FLUX.1 Schnell
+  model_id: black-forest-labs/FLUX.1-schnell
+  type: text_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.003
+    unit: megapixel
+    currency: USD
+    notes: Per megapixel at default step count; cost scales with steps above default
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 500
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-schnell
+- slug: flux-1.1-pro
+  name: FLUX1.1 Pro
+  model_id: black-forest-labs/FLUX.1.1-pro
+  type: text_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1440x1080
+    - 1080x1440
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: megapixel
+    currency: USD
+    notes: Per megapixel; 3x faster generation than FLUX.1 Pro
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-pro-1.1
+- slug: flux-1-schnell-free
+  name: FLUX.1 Schnell (Free)
+  model_id: black-forest-labs/FLUX.1-schnell-Free
+  type: text_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Free tier with rate limits
+  rate_limits:
+    requests_per_minute: 5
+    requests_per_day: 0
+    images_per_minute: 5
+    concurrent_requests: 1
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-schnell
+- slug: stable-diffusion-xl
+  name: Stable Diffusion XL 1.0
+  model_id: stabilityai/stable-diffusion-xl-base-1.0
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1152x896
+    - 896x1152
+    max_width: 1216
+    max_height: 1216
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.005
+    unit: step
+    currency: USD
+    notes: Per step; default 20 steps = ~$0.01 per image
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: stable-diffusion-xl-base-1.0
+- slug: flux-2-pro
+  name: FLUX.2 Pro
+  model_id: black-forest-labs/FLUX.2-pro
+  type: text_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1920x1080
+    - 1080x1920
+    - 2048x2048
+    max_width: 2048
+    max_height: 2048
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.03
+    unit: megapixel
+    currency: USD
+    notes: Per megapixel; supports multi-reference input, up to 4MP resolution
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-2-pro

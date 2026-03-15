@@ -1,0 +1,227 @@
+slug: luma-ai
+name: Luma AI
+description: AI platform offering Dream Machine for high-quality video generation with Ray2 and Ray3 models, supporting text-to-video,
+  image-to-video, video-to-video, and keyframe-based generation with up to 4K output
+website: https://lumalabs.ai
+docs_url: https://docs.lumalabs.ai
+api_base_url: https://api.lumalabs.ai
+status: active
+category: first_party
+auth_method: bearer
+social:
+  twitter: https://twitter.com/LumaLabsAI
+  discord: https://discord.gg/lumaai
+  github: https://github.com/lumalabs
+  blog: https://lumalabs.ai/blog
+  changelog: null
+free_tier:
+  available: true
+  details: Limited free generations per day for Dream Machine web users; API credits purchased separately
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: ray2-text-to-video
+  name: Ray2 Text to Video
+  model_id: ray-2
+  type: text_to_video
+  status: active
+  endpoint: /dream-machine/v1/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1360x752
+    - 752x1360
+    - 1056x1056
+    max_width: 1360
+    max_height: 1360
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0032
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 120000
+  last_updated: '2026-03-15'
+- slug: ray2-image-to-video
+  name: Ray2 Image to Video
+  model_id: ray-2
+  type: image_to_video
+  status: active
+  endpoint: /dream-machine/v1/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1360x752
+    - 752x1360
+    - 1056x1056
+    max_width: 1360
+    max_height: 1360
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0032
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 120000
+  last_updated: '2026-03-15'
+- slug: ray2-flash-text-to-video
+  name: Ray2 Flash Text to Video
+  model_id: ray-flash-2
+  type: text_to_video
+  status: active
+  endpoint: /dream-machine/v1/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1360x752
+    - 752x1360
+    - 1056x1056
+    max_width: 1360
+    max_height: 1360
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: fast
+    price_per_unit: 0.0011
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 60000
+  last_updated: '2026-03-15'
+- slug: ray2-flash-image-to-video
+  name: Ray2 Flash Image to Video
+  model_id: ray-flash-2
+  type: image_to_video
+  status: active
+  endpoint: /dream-machine/v1/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1360x752
+    - 752x1360
+    - 1056x1056
+    max_width: 1360
+    max_height: 1360
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: fast
+    price_per_unit: 0.0011
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 60000
+  last_updated: '2026-03-15'
+- slug: luma-image-generation
+  name: Luma Image Generation
+  model_id: luma-photon
+  type: text_to_image
+  status: active
+  endpoint: /dream-machine/v1/generations/image
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1365x768
+    - 768x1365
+    max_width: 1365
+    max_height: 1365
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.003
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'

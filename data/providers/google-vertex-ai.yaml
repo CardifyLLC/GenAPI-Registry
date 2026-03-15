@@ -1,0 +1,313 @@
+slug: google-vertex-ai
+name: Google Cloud Vertex AI
+description: Google Cloud's Vertex AI platform providing access to Imagen 3, Imagen 4, and Veo for image/video generation,
+  integrated with Google Cloud's enterprise infrastructure.
+website: https://cloud.google.com/vertex-ai
+docs_url: https://cloud.google.com/vertex-ai/generative-ai/docs/image/overview
+api_base_url: https://us-central1-aiplatform.googleapis.com
+status: active
+category: first_party
+auth_method: oauth
+social:
+  twitter: https://x.com/GoogleCloudTech
+  discord: null
+  github: https://github.com/googleapis
+  blog: https://cloud.google.com/blog
+  changelog: https://cloud.google.com/vertex-ai/generative-ai/docs/release-notes
+  youtube: https://www.youtube.com/@googlecloudtech
+  reddit: null
+free_tier:
+  available: true
+  details: Google Cloud offers $300 in free credits for new accounts; Vertex AI usage counts against these credits.
+  credits: 300
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: Pricing varies by region. Imagen 4 GA models available (preview models removed Nov 30, 2025). Model IDs differ between
+    SDK (imagen-X.X-generate-NNN) and REST (imagegeneration@NNN). Veo 2/3 available for video generation.
+models:
+- slug: imagen-3
+  name: Imagen 3
+  model_id: imagen-3.0-generate-002
+  type: text_to_image
+  types:
+  - text_to_image
+  - inpainting
+  - image_to_image
+  status: active
+  endpoint: /v1/projects/{project}/locations/{location}/publishers/google/models/imagen-3.0-generate-002:predict
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1536x1536
+    - 1024x1536
+    - 1536x1024
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+    notes: Per image at 1024x1024
+  - tier: edit
+    quality: standard
+    price_per_unit: 0.02
+    unit: image
+    currency: USD
+    notes: Per image edit (inpainting)
+  rate_limits:
+    requests_per_minute: 15
+    requests_per_day: 0
+    images_per_minute: 60
+    concurrent_requests: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: imagen-4
+  name: Imagen 4
+  model_id: imagen-4.0-generate-001
+  type: text_to_image
+  types:
+  - text_to_image
+  - inpainting
+  - image_to_image
+  status: active
+  endpoint: /v1/projects/{project}/locations/{location}/publishers/google/models/imagen-4.0-generate-001:predict
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1536x1536
+    - 1024x1536
+    - 1536x1024
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+    notes: Per image, standard quality
+  rate_limits:
+    requests_per_minute: 15
+    requests_per_day: 0
+    images_per_minute: 60
+    concurrent_requests: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: imagen-4-ultra
+  name: Imagen 4 Ultra
+  model_id: imagen-4.0-ultra-generate-001
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/projects/{project}/locations/{location}/publishers/google/models/imagen-4.0-ultra-generate-001:predict
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1536x1536
+    - 1024x1536
+    - 1536x1024
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: standard
+    quality: ultra
+    price_per_unit: 0.06
+    unit: image
+    currency: USD
+    notes: Per image, ultra quality
+  rate_limits:
+    requests_per_minute: 15
+    requests_per_day: 0
+    images_per_minute: 60
+    concurrent_requests: 0
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+- slug: imagen-4-fast
+  name: Imagen 4 Fast
+  model_id: imagen-4.0-fast-generate-001
+  type: text_to_image
+  status: active
+  endpoint: /v1/projects/{project}/locations/{location}/publishers/google/models/imagen-4.0-fast-generate-001:predict
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1536x1536
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.02
+    unit: image
+    currency: USD
+    notes: Per image, fast generation mode
+  rate_limits:
+    requests_per_minute: 30
+    requests_per_day: 0
+    images_per_minute: 120
+    concurrent_requests: 0
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+- slug: veo-2
+  name: Veo 2
+  model_id: veo-002
+  type: text_to_video
+  types:
+  - text_to_video
+  - image_to_video
+  status: active
+  endpoint: /v1/projects/{project}/locations/{location}/publishers/google/models/veo-002:predictLongRunning
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1920x1080
+    - 1080x1920
+    - 1280x720
+    max_width: 1920
+    max_height: 1920
+    max_duration_seconds: 8
+    max_fps: 24
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.35
+    unit: second
+    currency: USD
+    notes: Per second of generated video; verify current pricing on Google Cloud pricing page
+  rate_limits:
+    requests_per_minute: 5
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 2
+  average_latency_ms: 180000
+  last_updated: '2026-03-15'

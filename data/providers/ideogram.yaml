@@ -1,0 +1,360 @@
+slug: ideogram
+name: Ideogram
+description: AI image generation platform with industry-leading text rendering capabilities, producing high-quality images
+  with accurate and readable embedded text. Ideogram 3.0 adds photorealism, style control, and interactive editing.
+website: https://ideogram.ai
+docs_url: https://developer.ideogram.ai
+api_base_url: https://api.ideogram.ai
+status: active
+category: first_party
+auth_method: api_key
+social:
+  twitter: https://twitter.com/ideogram_ai
+  discord: https://discord.gg/ideogram
+  github: null
+  blog: https://ideogram.ai/blog
+  changelog: null
+free_tier:
+  available: true
+  details: Limited free generations daily for registered users
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: ideogram-3.0
+  name: Ideogram 3.0
+  model_id: V_3
+  type: text_to_image
+  status: active
+  endpoint: /v1/ideogram-v3/generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1344x768
+    - 768x1344
+    - 1152x896
+    - 896x1152
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: turbo
+    quality: turbo
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  - tier: default
+    quality: default
+    price_per_unit: 0.07
+    unit: image
+    currency: USD
+  - tier: quality
+    quality: quality
+    price_per_unit: 0.1
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: ideogram-3.0-turbo
+  name: Ideogram 3.0 Turbo
+  model_id: V_3_TURBO
+  type: text_to_image
+  status: active
+  endpoint: /v1/ideogram-v3/generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1344x768
+    - 768x1344
+    - 1152x896
+    - 896x1152
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: turbo
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 4000
+  last_updated: '2026-03-15'
+- slug: ideogram-3.0-remix
+  name: Ideogram 3.0 Remix
+  model_id: V_3
+  type: image_to_image
+  status: active
+  endpoint: /v1/ideogram-v3/remix
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1344x768
+    - 768x1344
+    - 1152x896
+    - 896x1152
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: turbo
+    quality: turbo
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  - tier: default
+    quality: default
+    price_per_unit: 0.07
+    unit: image
+    currency: USD
+  - tier: quality
+    quality: quality
+    price_per_unit: 0.1
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: ideogram-3.0-edit
+  name: Ideogram 3.0 Edit
+  model_id: V_3
+  type: inpainting
+  status: active
+  endpoint: /v1/ideogram-v3/edit
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1344x768
+    - 768x1344
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: turbo
+    quality: turbo
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  - tier: default
+    quality: default
+    price_per_unit: 0.07
+    unit: image
+    currency: USD
+  - tier: quality
+    quality: quality
+    price_per_unit: 0.1
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 12000
+  last_updated: '2026-03-15'
+- slug: ideogram-2.0
+  name: Ideogram 2.0
+  model_id: V_2
+  type: text_to_image
+  status: active
+  endpoint: /generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1344x768
+    - 768x1344
+    - 1152x896
+    - 896x1152
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.08
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: ideogram-2.0-turbo
+  name: Ideogram 2.0 Turbo
+  model_id: V_2_TURBO
+  type: text_to_image
+  status: active
+  endpoint: /generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1344x768
+    - 768x1344
+    - 1152x896
+    - 896x1152
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+- slug: ideogram-2.0-edit
+  name: Ideogram 2.0 Edit
+  model_id: V_2
+  type: inpainting
+  status: active
+  endpoint: /edit
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1344x768
+    - 768x1344
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.08
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 12000
+  last_updated: '2026-03-15'

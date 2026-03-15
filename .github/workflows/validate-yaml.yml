@@ -1,0 +1,95 @@
+name: Validate Provider YAML
+
+on:
+  pull_request:
+    paths:
+      - 'data/providers/**'
+      - 'schemas/provider.schema.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install pyyaml jsonschema
+
+      - name: Validate YAML files against schema
+        run: |
+          python -c "
+          import json
+          import sys
+          from pathlib import Path
+          import yaml
+          import jsonschema
+
+          schema_path = Path('schemas/provider.schema.json')
+          with open(schema_path) as f:
+              schema = json.load(f)
+
+          data_dir = Path('data/providers')
+          errors = []
+          slugs = set()
+
+          for path in sorted(data_dir.glob('*.yaml')):
+              try:
+                  with open(path) as f:
+                      data = yaml.safe_load(f)
+
+                  validator = jsonschema.Draft202012Validator(schema)
+                  file_errors = list(validator.iter_errors(data))
+
+                  if file_errors:
+                      for e in file_errors:
+                          loc = '.'.join(str(p) for p in e.absolute_path) or '(root)'
+                          errors.append(f'{path.name}: {loc}: {e.message}')
+
+                  # Check slug matches filename
+                  slug = data.get('slug', '')
+                  expected = f'{slug}.yaml'
+                  if path.name != expected:
+                      errors.append(f'{path.name}: filename does not match slug \"{slug}\"')
+
+                  # Check duplicate slugs
+                  if slug in slugs:
+                      errors.append(f'{path.name}: duplicate slug \"{slug}\"')
+                  slugs.add(slug)
+
+              except yaml.YAMLError as e:
+                  errors.append(f'{path.name}: Invalid YAML: {e}')
+              except Exception as e:
+                  errors.append(f'{path.name}: Error: {e}')
+
+          if errors:
+              print(f'Validation FAILED with {len(errors)} error(s):')
+              for err in errors:
+                  print(f'  - {err}')
+              sys.exit(1)
+          else:
+              print(f'All {len(slugs)} provider files passed validation.')
+          "
+
+      - name: Check for duplicate slugs
+        run: |
+          python -c "
+          from pathlib import Path
+          import yaml
+
+          slugs = {}
+          for path in sorted(Path('data/providers').glob('*.yaml')):
+              with open(path) as f:
+                  data = yaml.safe_load(f)
+              slug = data.get('slug', '')
+              if slug in slugs:
+                  print(f'ERROR: Duplicate slug \"{slug}\" in {path.name} and {slugs[slug]}')
+                  exit(1)
+              slugs[slug] = path.name
+          print(f'No duplicate slugs found across {len(slugs)} providers.')
+          "

@@ -1,0 +1,275 @@
+slug: hugging-face
+name: Hugging Face
+description: Hugging Face's Inference API and Inference Providers offering access to thousands of open-source image and video
+  generation models, with free monthly credits and paid PRO tier with 20x credits. Transitioning from legacy Inference API
+  to Inference Providers model.
+website: https://huggingface.co
+docs_url: https://huggingface.co/docs/api-inference/index
+api_base_url: https://api-inference.huggingface.co
+status: active
+category: aggregator
+auth_method: bearer
+social:
+  twitter: https://x.com/huggingface
+  discord: https://discord.gg/hugging-face-879548962464493619
+  github: https://github.com/huggingface
+  blog: https://huggingface.co/blog
+  changelog: null
+  youtube: https://www.youtube.com/@HuggingFace
+  reddit: https://www.reddit.com/r/HuggingFace
+free_tier:
+  available: true
+  details: Free monthly inference credits for all users; PRO plan ($9/month) includes 20x credits ($2 worth); pricing based
+    on compute time x hardware cost
+  credits: null
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_second
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: Transitioning to Inference Providers model. Billing is compute_time x hardware_cost (e.g. FLUX.1-dev at ~$0.00012/sec
+    GPU = ~$0.0012 for 10s request). HF passes through provider costs with no markup. PRO plan ($9/mo) includes $2 of credits
+    + 20x multiplier. Rate limits defined over 5-minute windows.
+models:
+- slug: flux-1-schnell
+  name: FLUX.1 Schnell
+  model_id: black-forest-labs/FLUX.1-schnell
+  type: text_to_image
+  status: active
+  endpoint: /models/black-forest-labs/FLUX.1-schnell
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    resolutions:
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Free access using monthly inference credits; subject to rate limits
+  - tier: pro
+    quality: standard
+    price_per_unit: 0.00012
+    unit: second
+    currency: USD
+    notes: Billed per compute second x GPU rate; ~$0.01 per image depending on generation time
+  rate_limits:
+    requests_per_minute: 10
+    requests_per_day: 0
+    images_per_minute: 10
+    concurrent_requests: 1
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-schnell
+- slug: flux-1-dev
+  name: FLUX.1 Dev
+  model_id: black-forest-labs/FLUX.1-dev
+  type: text_to_image
+  status: active
+  endpoint: /models/black-forest-labs/FLUX.1-dev
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    resolutions:
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Free access using monthly inference credits; subject to rate limits
+  - tier: pro
+    quality: standard
+    price_per_unit: 0.00012
+    unit: second
+    currency: USD
+    notes: Billed per compute second x GPU rate; ~$0.0012 for a 10s request
+  rate_limits:
+    requests_per_minute: 5
+    requests_per_day: 0
+    images_per_minute: 5
+    concurrent_requests: 1
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-dev
+- slug: stable-diffusion-xl
+  name: Stable Diffusion XL 1.0
+  model_id: stabilityai/stable-diffusion-xl-base-1.0
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /models/stabilityai/stable-diffusion-xl-base-1.0
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1152x896
+    - 896x1152
+    max_width: 1216
+    max_height: 1216
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Free access using monthly inference credits
+  - tier: pro
+    quality: standard
+    price_per_unit: 0.00012
+    unit: second
+    currency: USD
+    notes: Billed per compute second x GPU rate; ~$0.008 per image depending on generation time
+  rate_limits:
+    requests_per_minute: 10
+    requests_per_day: 0
+    images_per_minute: 10
+    concurrent_requests: 1
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: stable-diffusion-xl-base-1.0
+- slug: stable-diffusion-3-medium
+  name: Stable Diffusion 3 Medium
+  model_id: stabilityai/stable-diffusion-3-medium-diffusers
+  type: text_to_image
+  status: active
+  endpoint: /models/stabilityai/stable-diffusion-3-medium-diffusers
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1536x1024
+    - 1024x1536
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Free access using monthly inference credits
+  - tier: pro
+    quality: standard
+    price_per_unit: 0.00012
+    unit: second
+    currency: USD
+    notes: Billed per compute second x GPU rate; ~$0.03 per image depending on generation time
+  rate_limits:
+    requests_per_minute: 5
+    requests_per_day: 0
+    images_per_minute: 5
+    concurrent_requests: 1
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: sd3-medium

@@ -1,0 +1,368 @@
+slug: fal-ai
+name: fal.ai
+description: Fast inference platform for generative AI models, specializing in optimized image and video generation with extremely
+  low latency and competitive pricing.
+website: https://fal.ai
+docs_url: https://fal.ai/docs
+api_base_url: https://fal.run
+status: active
+category: aggregator
+auth_method: api_key
+social:
+  twitter: https://x.com/FAL
+  discord: https://discord.gg/fal-ai
+  github: https://github.com/fal-ai
+  blog: https://blog.fal.ai
+  changelog: null
+  youtube: null
+  reddit: null
+free_tier:
+  available: true
+  details: Free tier with limited usage for testing; free credits on signup for experimentation
+  credits: null
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: fal.ai focuses on speed optimization; latency numbers reflect their optimized infrastructure. Pricing is per megapixel
+    (rounded up). Auth uses 'Key' prefix in Authorization header. Verify current pricing on fal.ai/pricing.
+models:
+- slug: flux-1-pro
+  name: FLUX.1 Pro
+  model_id: fal-ai/flux-pro
+  type: text_to_image
+  status: active
+  endpoint: /fal-ai/flux-pro
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpeg
+    - png
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1365x1024
+    - 1024x1365
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.05
+    unit: megapixel
+    currency: USD
+    notes: Per megapixel, rounded up; 1024x1024 ~ $0.05
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-pro
+- slug: flux-1-schnell
+  name: FLUX.1 Schnell
+  model_id: fal-ai/flux/schnell
+  type: text_to_image
+  status: active
+  endpoint: /fal-ai/flux/schnell
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpeg
+    - png
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.003
+    unit: megapixel
+    currency: USD
+    notes: Per megapixel, rounded up; extremely fast 1-4 step generation
+  rate_limits:
+    requests_per_minute: 120
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 1000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-schnell
+- slug: flux-1-dev
+  name: FLUX.1 Dev
+  model_id: fal-ai/flux/dev
+  type: text_to_image
+  status: active
+  endpoint: /fal-ai/flux/dev
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: true
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpeg
+    - png
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.025
+    unit: megapixel
+    currency: USD
+    notes: Per megapixel, rounded up; supports LoRA fine-tunes
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-dev
+- slug: fast-sdxl
+  name: Fast SDXL
+  model_id: fal-ai/fast-sdxl
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /fal-ai/fast-sdxl
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: true
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: true
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpeg
+    - png
+    - url
+    resolutions:
+    - 1024x1024
+    - 1152x896
+    - 896x1152
+    - 1216x832
+    - 832x1216
+    max_width: 1216
+    max_height: 1216
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.01
+    unit: image
+    currency: USD
+    notes: Per image, optimized SDXL pipeline
+  rate_limits:
+    requests_per_minute: 120
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 2000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: stable-diffusion-xl-1024-v1-0
+- slug: flux-1.1-pro
+  name: FLUX1.1 Pro
+  model_id: fal-ai/flux-pro/v1.1
+  type: text_to_image
+  status: active
+  endpoint: /fal-ai/flux-pro/v1.1
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpeg
+    - png
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1440x1080
+    - 1080x1440
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: megapixel
+    currency: USD
+    notes: Per megapixel, rounded up; 6x faster than FLUX.1 Pro with superior quality
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-pro-1.1
+- slug: flux-2-pro
+  name: FLUX.2 Pro
+  model_id: fal-ai/flux-2-pro
+  type: text_to_image
+  status: active
+  endpoint: /fal-ai/flux-2-pro
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpeg
+    - png
+    - url
+    resolutions:
+    - 1024x1024
+    - 1920x1080
+    - 1080x1920
+    - 1536x1024
+    - 1024x1536
+    max_width: 2048
+    max_height: 2048
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.03
+    unit: megapixel
+    currency: USD
+    notes: $0.03 for first megapixel, $0.015 per extra megapixel; zero-config generation
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 4000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-2-pro

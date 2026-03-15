@@ -1,0 +1,175 @@
+slug: runpod
+name: RunPod
+description: Serverless GPU cloud platform for deploying any AI model as scalable API endpoints with pay-per-second billing
+  and FlashBoot cold starts
+website: https://www.runpod.io
+docs_url: https://docs.runpod.io
+api_base_url: https://api.runpod.ai/v2
+status: active
+category: infrastructure
+auth_method: bearer
+social:
+  twitter: https://x.com/runpod_io
+  discord: https://discord.gg/runpod
+  github: https://github.com/runpod
+  blog: https://www.runpod.io/blog
+  changelog: https://www.runpod.io/changelog
+free_tier:
+  available: true
+  details: Free tier credits available for new accounts
+pricing_model: per_second
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: runpod-serverless-sdxl
+  name: Serverless SDXL
+  model_id: stable-diffusion-xl
+  type: text_to_image
+  status: active
+  endpoint: /{endpoint_id}/runsync
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 832x1216
+    - 1216x832
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: RTX 4090 (24GB)
+    price_per_unit: 0.00019
+    unit: second
+    currency: USD
+  - tier: standard
+    quality: A100 80GB
+    price_per_unit: 0.00053
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: runpod-serverless-flux
+  name: Serverless FLUX
+  model_id: flux
+  type: text_to_image
+  status: active
+  endpoint: /{endpoint_id}/runsync
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 768x1344
+    - 1344x768
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: A100 80GB
+    price_per_unit: 0.00053
+    unit: second
+    currency: USD
+  - tier: standard
+    quality: H100 80GB
+    price_per_unit: 0.00076
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 12000
+  last_updated: '2026-03-15'
+- slug: runpod-serverless-custom
+  name: Serverless Custom Endpoint
+  model_id: runpod-serverless-custom
+  type: text_to_image
+  status: active
+  endpoint: /{endpoint_id}/run
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: true
+    controlnet: true
+    ip_adapter: true
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    - mp4
+    - b64_json
+    - url
+    resolutions:
+    - variable
+    max_width: 0
+    max_height: 0
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: RTX 4090 (24GB) Flex Worker
+    price_per_unit: 0.00019
+    unit: second
+    currency: USD
+  - tier: standard
+    quality: A100 80GB Flex Worker
+    price_per_unit: 0.00053
+    unit: second
+    currency: USD
+  - tier: standard
+    quality: H100 80GB Flex Worker
+    price_per_unit: 0.00076
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: null
+  last_updated: '2026-03-15'

@@ -1,0 +1,193 @@
+slug: adobe-firefly
+name: Adobe Firefly API
+description: Enterprise-grade generative AI API with commercially safe, IP-indemnified image generation trained exclusively
+  on licensed content, now featuring Image Model 4
+website: https://www.adobe.com/products/firefly.html
+docs_url: https://developer.adobe.com/firefly-services/docs/firefly-api/
+api_base_url: https://firefly-api.adobe.io
+status: active
+category: enterprise
+auth_method: oauth
+social:
+  twitter: https://x.com/AdobeFirefly
+  discord: null
+  github: null
+  blog: https://blog.adobe.com/en/topics/adobe-firefly
+  changelog: https://developer.adobe.com/firefly-services/docs/firefly-api/guides/changelog/
+free_tier:
+  available: true
+  details: Limited free generative credits included with Adobe Creative Cloud plans; Firefly Standard plan at $9.99/mo includes
+    2000 credits
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: firefly-text-to-image
+  name: Firefly Image Model 4 Text to Image
+  model_id: firefly-v3
+  type: text_to_image
+  status: active
+  endpoint: /v3/images/generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1024
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1408x1024
+    - 1024x1408
+    - 1792x1024
+    - 1024x1792
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  - tier: premium
+    quality: high
+    price_per_unit: 0.08
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 100
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: firefly-generative-fill
+  name: Firefly Generative Fill
+  model_id: firefly-v3
+  type: inpainting
+  status: active
+  endpoint: /v3/images/fill
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1024
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 100
+  average_latency_ms: 6000
+  last_updated: '2026-03-15'
+- slug: firefly-generative-expand
+  name: Firefly Generative Expand
+  model_id: firefly-v3
+  type: outpainting
+  status: active
+  endpoint: /v3/images/expand
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1024
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1408x1024
+    - 1024x1408
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 100
+  average_latency_ms: 7000
+  last_updated: '2026-03-15'
+- slug: firefly-remove-background
+  name: Firefly Remove Background
+  model_id: firefly-remove-background
+  type: background_removal
+  status: active
+  endpoint: /v2/images/cutout
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - original
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 100
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'

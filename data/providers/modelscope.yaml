@@ -1,0 +1,236 @@
+slug: modelscope
+name: ModelScope
+description: Alibaba DAMO Academy's open-source model hub and inference platform (Model-as-a-Service), providing free API
+  inference for 1000+ open-source models across NLP, CV, speech, and multimodal domains
+website: https://modelscope.cn
+docs_url: https://modelscope.cn/docs
+api_base_url: https://api-inference.modelscope.cn/v1
+status: active
+category: aggregator
+auth_method: bearer
+social:
+  twitter: null
+  discord: null
+  github: https://github.com/modelscope
+  blog: null
+  changelog: null
+free_tier:
+  available: true
+  details: Free daily quota of 2000 API calls per day, resetting at 00:00 UTC+8; Z-Image-Turbo model is completely free with
+    no usage limits
+pricing_model: free
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: 'ModelScope is primarily a Chinese-language platform (modelscope.cn) with an international portal. API inference
+    requires a ModelScope token obtained from account settings, backed by DashScope. For enterprise/managed inference, use
+    Alibaba Cloud Model Studio at modelstudio.alibabacloud.com. The platform supports both synchronous and asynchronous inference
+    depending on the model.
+
+    '
+models:
+- slug: modelscope-z-image-turbo
+  name: Z-Image-Turbo
+  model_id: Tongyi-MAI/Z-Image-Turbo
+  type: text_to_image
+  status: active
+  endpoint: /images/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Completely free including hosting, bandwidth, and GPU resources
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+- slug: modelscope-qwen-image
+  name: Qwen-Image
+  model_id: Qwen/Qwen-Image
+  type: text_to_image
+  status: active
+  endpoint: /images/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1000
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 512x512
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Free via ModelScope API-Inference; $0.075/image via Alibaba Cloud Model Studio (qwen-image-max)
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 30000
+  last_updated: '2026-03-15'
+- slug: modelscope-qwen-image-edit
+  name: Qwen-Image-Edit
+  model_id: Qwen/Qwen-Image-Edit-2511
+  type: image_to_image
+  status: active
+  endpoint: /images/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1000
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 512x512
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Free via ModelScope API-Inference
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 30000
+  last_updated: '2026-03-15'
+- slug: modelscope-text-to-video
+  name: Text to Video Inference
+  model_id: modelscope-text-to-video
+  type: text_to_video
+  status: active
+  endpoint: /images/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 256x256
+    - 512x512
+    max_width: 512
+    max_height: 512
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: request
+    currency: USD
+    notes: Free via ModelScope API-Inference within daily quota
+  rate_limits:
+    requests_per_minute: 5
+  average_latency_ms: 60000
+  last_updated: '2026-03-15'
+- slug: modelscope-super-resolution
+  name: Super Resolution
+  model_id: modelscope-super-resolution
+  type: upscaling
+  status: active
+  endpoint: /models/{model_id}
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 2048x2048
+    - 4096x4096
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: free
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Free via ModelScope API-Inference within daily quota
+  rate_limits:
+    requests_per_minute: 5
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'

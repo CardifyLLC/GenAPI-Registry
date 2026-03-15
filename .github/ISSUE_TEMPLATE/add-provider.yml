@@ -1,0 +1,65 @@
+name: Add New Provider
+description: Request a new AI API provider to be added to the registry
+title: "[Add Provider] "
+labels: ["new-provider"]
+body:
+  - type: input
+    id: provider-name
+    attributes:
+      label: Provider Name
+      placeholder: e.g., "Stability AI"
+    validations:
+      required: true
+
+  - type: input
+    id: website
+    attributes:
+      label: Website URL
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: input
+    id: docs-url
+    attributes:
+      label: API Documentation URL
+      placeholder: https://docs.example.com/api
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Provider Category
+      options:
+        - First Party (creates their own models)
+        - Aggregator (hosts models from multiple creators)
+        - Marketplace (community model sharing + generation)
+        - Infrastructure (GPU cloud / serverless)
+        - Workflow (pipeline-based generation)
+        - Proxy (unofficial API access)
+        - Enterprise (commercially licensed)
+        - Self-Hosted (open source, run yourself)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: capabilities
+    attributes:
+      label: Capabilities
+      options:
+        - label: Text-to-Image
+        - label: Image-to-Image
+        - label: Text-to-Video
+        - label: Image-to-Video
+        - label: Inpainting
+        - label: Upscaling
+        - label: Background Removal
+        - label: 3D Generation
+        - label: Other
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Details
+      description: Pricing info, free tier details, notable features, social links, etc.

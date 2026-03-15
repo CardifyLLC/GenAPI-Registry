@@ -1,0 +1,245 @@
+slug: minimax
+name: Minimax
+description: AI video and image generation platform also known as Hailuo AI, producing high-quality video content from text
+  and image inputs with models up to Hailuo 2.3
+website: https://www.minimax.io
+docs_url: https://platform.minimax.io/docs/api-reference/api-overview
+api_base_url: https://api.minimax.io/v1
+status: active
+category: first_party
+auth_method: bearer
+social:
+  twitter: https://x.com/Hailuo_AI
+  discord: https://discord.com/invite/hvvt8hAye6
+  github: https://github.com/MiniMax-AI
+  blog: https://www.minimax.io/news
+  changelog: null
+free_tier:
+  available: true
+  details: Free starter pack for new users including 3 video generations, 3 music generations, and 1 voice cloning
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: minimax-hailuo-02-t2v
+  name: Hailuo 02 Text to Video
+  model_id: MiniMax-Hailuo-02
+  type: text_to_video
+  status: active
+  endpoint: /video_generation
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2048
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 1920x1080
+    max_width: 1920
+    max_height: 1080
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: 768p
+    price_per_unit: 0.045
+    unit: second
+    currency: USD
+  - tier: pro
+    quality: 1080p
+    price_per_unit: 0.08
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 120000
+  last_updated: '2026-03-15'
+- slug: minimax-hailuo-02-i2v
+  name: Hailuo 02 Image to Video
+  model_id: MiniMax-Hailuo-02
+  type: image_to_video
+  status: active
+  endpoint: /video_generation
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2048
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 1920x1080
+    max_width: 1920
+    max_height: 1080
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: 768p
+    price_per_unit: 0.045
+    unit: second
+    currency: USD
+  - tier: pro
+    quality: 1080p
+    price_per_unit: 0.08
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 90000
+  last_updated: '2026-03-15'
+- slug: minimax-hailuo-23-t2v
+  name: Hailuo 2.3 Text to Video
+  model_id: MiniMax-Hailuo-2.3
+  type: text_to_video
+  status: active
+  endpoint: /video_generation
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2048
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 1920x1080
+    max_width: 1920
+    max_height: 1080
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: 768p
+    price_per_unit: 0.045
+    unit: second
+    currency: USD
+  - tier: pro
+    quality: 1080p
+    price_per_unit: 0.08
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 120000
+  last_updated: '2026-03-15'
+- slug: minimax-hailuo-23-i2v
+  name: Hailuo 2.3 Image to Video
+  model_id: MiniMax-Hailuo-2.3
+  type: image_to_video
+  status: active
+  endpoint: /video_generation
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2048
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 1920x1080
+    max_width: 1920
+    max_height: 1080
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: 768p
+    price_per_unit: 0.045
+    unit: second
+    currency: USD
+  - tier: pro
+    quality: 1080p
+    price_per_unit: 0.08
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 90000
+  last_updated: '2026-03-15'
+- slug: minimax-image-01
+  name: Image-01
+  model_id: image-01
+  type: text_to_image
+  status: active
+  endpoint: /image_generation
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2048
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1280x720
+    - 720x1280
+    - 1536x1024
+    - 1024x1536
+    max_width: 1536
+    max_height: 1536
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0035
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'

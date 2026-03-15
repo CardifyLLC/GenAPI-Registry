@@ -1,0 +1,128 @@
+slug: remove-bg
+name: Remove.bg
+description: Dedicated background removal API specializing in high-quality automatic background removal for images, supporting
+  up to 50 megapixels
+website: https://www.remove.bg
+docs_url: https://www.remove.bg/api
+api_base_url: https://api.remove.bg/v1.0
+status: active
+category: enterprise
+auth_method: api_key
+social:
+  twitter: https://twitter.com/remove_bg
+  discord: null
+  github: https://github.com/remove-bg
+  blog: https://www.remove.bg/blog
+  changelog: null
+free_tier:
+  available: true
+  details: 50 free API calls per month at preview (small) resolution; 1 free high-resolution image per month on website
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: remove-bg-v1
+  name: Remove Background
+  model_id: remove-bg-v1
+  type: background_removal
+  status: active
+  endpoint: /removebg
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - up to 50 megapixels
+    max_width: 8000
+    max_height: 8000
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+  pricing:
+  - tier: free
+    quality: preview
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: 50 free preview-quality API calls per month
+  - tier: subscription_40
+    quality: full
+    price_per_unit: 0.225
+    unit: image
+    currency: USD
+    notes: $9/month for 40 credits (1 credit = 1 full-res image)
+  - tier: subscription_200
+    quality: full
+    price_per_unit: 0.195
+    unit: image
+    currency: USD
+    notes: $39/month for 200 credits
+  - tier: subscription_500
+    quality: full
+    price_per_unit: 0.16
+    unit: image
+    currency: USD
+    notes: $80.10/month for 500 credits
+  - tier: pay_as_you_go
+    quality: full
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: One-time credit purchases available; no subscription commitment
+  rate_limits:
+    requests_per_minute: 500
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+- slug: remove-bg-account
+  name: Account Info
+  model_id: remove-bg-account
+  type: background_removal
+  status: active
+  endpoint: /account
+  method: GET
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - variable
+    max_width: 0
+    max_height: 0
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: request
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 200
+  last_updated: '2026-03-15'

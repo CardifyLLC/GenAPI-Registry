@@ -1,0 +1,190 @@
+slug: leonardo-ai
+name: Leonardo AI
+description: AI-powered creative platform offering text-to-image generation, image editing, and motion video generation with
+  pay-as-you-go API credits. Features flagship Phoenix model and Motion v3 video generation.
+website: https://leonardo.ai
+docs_url: https://docs.leonardo.ai
+api_base_url: https://cloud.leonardo.ai/api/rest/v1
+status: active
+category: first_party
+auth_method: bearer
+social:
+  twitter: https://twitter.com/LeonardoAi_
+  discord: https://discord.gg/leonardo-ai
+  github: null
+  blog: https://leonardo.ai/blog
+  changelog: null
+free_tier:
+  available: true
+  details: 150 free tokens per day for registered users
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: leonardo-phoenix
+  name: Leonardo Phoenix 1.0
+  model_id: de7d3faf-762f-48e0-b3b7-9d0ac3a3fcf3
+  type: text_to_image
+  status: active
+  endpoint: /generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: true
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1000
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1472x832
+    - 832x1472
+    - 1360x768
+    - 768x1360
+    max_width: 1472
+    max_height: 1472
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 1.0
+    unit: token
+    currency: USD
+  rate_limits:
+    requests_per_minute: 150
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: leonardo-motion
+  name: Leonardo Motion
+  model_id: leonardo-motion
+  type: image_to_video
+  status: active
+  endpoint: /generations-motion-svd
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 512x512
+    max_width: 512
+    max_height: 512
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 25.0
+    unit: token
+    currency: USD
+  rate_limits:
+    requests_per_minute: 30
+  average_latency_ms: 60000
+  last_updated: '2026-03-15'
+- slug: leonardo-image-to-image
+  name: Leonardo Image to Image
+  model_id: de7d3faf-762f-48e0-b3b7-9d0ac3a3fcf3
+  type: image_to_image
+  status: active
+  endpoint: /generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: true
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1000
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1472x832
+    - 832x1472
+    max_width: 1472
+    max_height: 1472
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 1.0
+    unit: token
+    currency: USD
+  rate_limits:
+    requests_per_minute: 150
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: leonardo-upscaler
+  name: Leonardo Universal Upscaler
+  model_id: leonardo-upscaler
+  type: upscaling
+  status: active
+  endpoint: /variations/universal-upscaler
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 2048x2048
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 5.0
+    unit: token
+    currency: USD
+  rate_limits:
+    requests_per_minute: 30
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'

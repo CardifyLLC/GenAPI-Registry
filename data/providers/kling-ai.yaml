@@ -1,0 +1,251 @@
+slug: kling-ai
+name: Kling AI
+description: High-quality AI video generation platform by Kuaishou Technology, offering text-to-video, image-to-video, and
+  image generation with models up to v2.6
+website: https://klingai.com
+docs_url: https://app.klingai.com/global/dev/document-api/quickStart/productIntroduction/overview
+api_base_url: https://api.klingai.com
+status: active
+category: first_party
+auth_method: bearer
+social:
+  twitter: https://x.com/Kling_ai
+  discord: https://discord.com/invite/kling-ai-1280747274280112160
+  github: null
+  blog: null
+  changelog: null
+free_tier:
+  available: true
+  details: 66 free credits daily for registered users; $1 free API credits for new developers
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: kling-2.0-text-to-video
+  name: Kling 2.0 Text to Video
+  model_id: kling-v2
+  type: text_to_video
+  status: active
+  endpoint: /v1/videos/text2video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2500
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1920x1080
+    - 1080x1920
+    - 1280x720
+    - 720x1280
+    max_width: 1920
+    max_height: 1920
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.028
+    unit: second
+    currency: USD
+  - tier: pro
+    quality: standard
+    price_per_unit: 0.098
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 180000
+  last_updated: '2026-03-15'
+- slug: kling-2.0-image-to-video
+  name: Kling 2.0 Image to Video
+  model_id: kling-v2
+  type: image_to_video
+  status: active
+  endpoint: /v1/videos/image2video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2500
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1920x1080
+    - 1080x1920
+    - 1280x720
+    - 720x1280
+    max_width: 1920
+    max_height: 1920
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.028
+    unit: second
+    currency: USD
+  - tier: pro
+    quality: standard
+    price_per_unit: 0.098
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 180000
+  last_updated: '2026-03-15'
+- slug: kling-1.6-text-to-video
+  name: Kling 1.6 Text to Video
+  model_id: kling-v1-6
+  type: text_to_video
+  status: active
+  endpoint: /v1/videos/text2video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2500
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1920x1080
+    - 1080x1920
+    - 1280x720
+    - 720x1280
+    max_width: 1920
+    max_height: 1920
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.014
+    unit: second
+    currency: USD
+  - tier: pro
+    quality: standard
+    price_per_unit: 0.028
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 180000
+  last_updated: '2026-03-15'
+- slug: kling-1.6-image-to-video
+  name: Kling 1.6 Image to Video
+  model_id: kling-v1-6
+  type: image_to_video
+  status: active
+  endpoint: /v1/videos/image2video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2500
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1920x1080
+    - 1080x1920
+    - 1280x720
+    - 720x1280
+    max_width: 1920
+    max_height: 1920
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.014
+    unit: second
+    currency: USD
+  - tier: pro
+    quality: standard
+    price_per_unit: 0.028
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 180000
+  last_updated: '2026-03-15'
+- slug: kling-text-to-image
+  name: Kling Text to Image
+  model_id: kling-v1-image
+  type: text_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 2500
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1280x720
+    - 720x1280
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.006
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'

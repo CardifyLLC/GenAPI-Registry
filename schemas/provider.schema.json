@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genapi-registry.dev/schemas/provider.schema.json",
+  "title": "GenAPI Provider",
+  "description": "Schema for an AI image/video generation API provider entry",
+  "type": "object",
+  "required": ["slug", "name", "description", "website", "status", "category", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "URL-safe unique identifier (lowercase, hyphens only)"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Display name of the provider"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Brief description of the provider"
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "description": "Provider's main website URL"
+    },
+    "docs_url": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "API documentation URL"
+    },
+    "api_base_url": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "Base URL for API requests"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "beta", "deprecated", "unknown"],
+      "description": "Current operational status"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "first_party",
+        "aggregator",
+        "marketplace",
+        "infrastructure",
+        "workflow",
+        "proxy",
+        "enterprise",
+        "self_hosted"
+      ],
+      "description": "Provider classification"
+    },
+    "auth_method": {
+      "type": "string",
+      "enum": ["api_key", "oauth", "bearer", "credentials", "none"],
+      "default": "api_key",
+      "description": "Authentication method for API access"
+    },
+    "social": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "twitter": { "type": ["string", "null"] },
+        "discord": { "type": ["string", "null"] },
+        "github": { "type": ["string", "null"] },
+        "blog": { "type": ["string", "null"] },
+        "changelog": { "type": ["string", "null"] },
+        "youtube": { "type": ["string", "null"] },
+        "reddit": { "type": ["string", "null"] }
+      }
+    },
+    "free_tier": {
+      "type": "object",
+      "required": ["available"],
+      "additionalProperties": false,
+      "properties": {
+        "available": { "type": "boolean" },
+        "details": { "type": ["string", "null"] },
+        "credits": { "type": ["number", "null"], "description": "Free credits amount if applicable" },
+        "daily_limit": { "type": ["integer", "null"], "description": "Daily free generation limit" },
+        "monthly_limit": { "type": ["integer", "null"], "description": "Monthly free generation limit" }
+      }
+    },
+    "pricing_model": {
+      "type": "string",
+      "enum": [
+        "per_generation",
+        "per_second",
+        "subscription",
+        "credits",
+        "free",
+        "custom",
+        "marketplace"
+      ],
+      "description": "Primary pricing model"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["last_verified"],
+      "additionalProperties": false,
+      "properties": {
+        "last_verified": {
+          "type": "string",
+          "format": "date",
+          "description": "Date this entry was last verified accurate (YYYY-MM-DD)"
+        },
+        "added_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date this provider was added to the registry"
+        },
+        "contributors": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "GitHub usernames of contributors"
+        },
+        "notes": {
+          "type": ["string", "null"],
+          "description": "Additional notes about this provider"
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/model" },
+      "description": "Available models/endpoints"
+    }
+  },
+  "$defs": {
+    "model": {
+      "type": "object",
+      "required": ["slug", "name", "type", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*[a-z0-9]$",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "model_id": {
+          "type": ["string", "null"],
+          "description": "Provider's internal model identifier"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "text_to_image",
+            "image_to_image",
+            "text_to_video",
+            "image_to_video",
+            "inpainting",
+            "outpainting",
+            "upscaling",
+            "background_removal",
+            "style_transfer",
+            "face_swap",
+            "face_restore",
+            "3d_generation",
+            "video_editing",
+            "image_enhancement",
+            "colorization",
+            "vectorization",
+            "avatar_generation",
+            "lip_sync",
+            "multi_modal"
+          ],
+          "description": "Primary capability type"
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "text_to_image",
+              "image_to_image",
+              "text_to_video",
+              "image_to_video",
+              "inpainting",
+              "outpainting",
+              "upscaling",
+              "background_removal",
+              "style_transfer",
+              "face_swap",
+              "face_restore",
+              "3d_generation",
+              "video_editing",
+              "image_enhancement",
+              "colorization",
+              "vectorization",
+              "avatar_generation",
+              "lip_sync",
+              "multi_modal"
+            ]
+          },
+          "description": "All capability types this model supports (if multiple)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "beta", "deprecated", "preview", "limited_access"]
+        },
+        "endpoint": {
+          "type": ["string", "null"],
+          "description": "API endpoint path"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["POST", "GET", "PUT"],
+          "default": "POST"
+        },
+        "async_mode": {
+          "type": "boolean",
+          "default": false,
+          "description": "true if async (webhook/polling), false if synchronous"
+        },
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text_prompt": { "type": "boolean", "default": true },
+            "negative_prompt": { "type": "boolean", "default": false },
+            "reference_image": { "type": "boolean", "default": false },
+            "mask_image": { "type": "boolean", "default": false },
+            "depth_map": { "type": "boolean", "default": false },
+            "controlnet": { "type": "boolean", "default": false },
+            "ip_adapter": { "type": "boolean", "default": false },
+            "seed": { "type": "boolean", "default": false },
+            "prompt_max_length": { "type": ["integer", "null"], "description": "Character limit for prompts" },
+            "batch_size_max": { "type": ["integer", "null"], "description": "Max images per request" },
+            "custom_lora": { "type": "boolean", "default": false, "description": "Supports custom LoRA models" },
+            "custom_checkpoint": { "type": "boolean", "default": false, "description": "Supports custom checkpoints" }
+          }
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "formats": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["png", "jpg", "jpeg", "webp", "gif", "mp4", "webm", "svg", "b64_json", "url"]
+              }
+            },
+            "resolutions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Supported resolution strings (e.g., '1024x1024')"
+            },
+            "max_width": { "type": ["integer", "null"] },
+            "max_height": { "type": ["integer", "null"] },
+            "max_duration_seconds": { "type": ["number", "null"], "description": "Max video duration (video models)" },
+            "max_fps": { "type": ["integer", "null"], "description": "Max frames per second (video models)" }
+          }
+        },
+        "content_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "nsfw_allowed": { "type": "boolean", "default": false },
+            "safety_filter": { "type": "boolean", "default": true },
+            "watermark": { "type": "boolean", "default": false, "description": "Output includes provider watermark" }
+          }
+        },
+        "pricing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["price_per_unit", "unit", "currency"],
+            "additionalProperties": false,
+            "properties": {
+              "tier": { "type": ["string", "null"] },
+              "quality": { "type": ["string", "null"] },
+              "price_per_unit": { "type": "number", "minimum": 0 },
+              "unit": {
+                "type": "string",
+                "enum": ["image", "second", "minute", "request", "megapixel", "token", "credit", "step"]
+              },
+              "currency": { "type": "string", "default": "USD" },
+              "notes": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "rate_limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "requests_per_minute": { "type": ["integer", "null"] },
+            "requests_per_day": { "type": ["integer", "null"] },
+            "images_per_minute": { "type": ["integer", "null"] },
+            "concurrent_requests": { "type": ["integer", "null"] }
+          }
+        },
+        "average_latency_ms": {
+          "type": ["integer", "null"],
+          "description": "Typical generation time in milliseconds"
+        },
+        "last_updated": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "When this model was last updated by the provider"
+        },
+        "upstream_provider": {
+          "type": ["string", "null"],
+          "description": "For aggregators: slug of the original model creator"
+        },
+        "upstream_model_id": {
+          "type": ["string", "null"],
+          "description": "For aggregators: original model identifier"
+        }
+      }
+    }
+  }
+}

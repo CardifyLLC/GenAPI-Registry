@@ -1,0 +1,366 @@
+slug: stability-ai
+name: Stability AI
+description: Stability AI's official API platform offering Stable Diffusion 3.5, Stable Image Ultra/Core, SDXL, and other
+  generative models via a credit-based system. SD 3.0 was auto-upgraded to SD 3.5 in April 2025. Stable Video Diffusion API
+  was deprecated July 2025.
+website: https://stability.ai
+docs_url: https://platform.stability.ai/docs/api-reference
+api_base_url: https://api.stability.ai
+status: active
+category: first_party
+auth_method: api_key
+social:
+  twitter: https://x.com/StabilityAI
+  discord: https://discord.gg/stablediffusion
+  github: https://github.com/Stability-AI
+  blog: https://stability.ai/blog
+  changelog: null
+  youtube: https://www.youtube.com/@Stability_AI
+  reddit: https://www.reddit.com/r/StableDiffusion
+free_tier:
+  available: true
+  details: 25 free credits on signup; 1 credit = $0.01
+  credits: 25
+  daily_limit: null
+  monthly_limit: null
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: Credit costs vary by model and resolution. 1 credit = $0.01. SD 3.0 APIs auto-upgraded to SD 3.5 on April 17, 2025.
+    Stable Video Diffusion and SD 1.6 APIs deprecated July 24, 2025. Pricing update effective August 1, 2025.
+models:
+- slug: stable-diffusion-3-5
+  name: Stable Diffusion 3.5
+  model_id: sd3.5-large
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v2beta/stable-image/generate/sd3
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1536x1024
+    - 1024x1536
+    - 1536x1536
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: sd3.5-medium
+    quality: standard
+    price_per_unit: 3.5
+    unit: credit
+    currency: USD
+    notes: 3.5 credits ($0.035) per image for SD3.5 Medium
+  - tier: sd3.5-large
+    quality: standard
+    price_per_unit: 6.5
+    unit: credit
+    currency: USD
+    notes: 6.5 credits ($0.065) per image for SD3.5 Large
+  - tier: sd3.5-large-turbo
+    quality: standard
+    price_per_unit: 4.0
+    unit: credit
+    currency: USD
+    notes: 4 credits ($0.04) per image for SD3.5 Large Turbo
+  rate_limits:
+    requests_per_minute: 150
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: stable-image-ultra
+  name: Stable Image Ultra
+  model_id: stable-image-ultra
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v2beta/stable-image/generate/ultra
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1536x1024
+    - 1024x1536
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: ultra
+    price_per_unit: 8.0
+    unit: credit
+    currency: USD
+    notes: 8 credits ($0.08) per image
+  rate_limits:
+    requests_per_minute: 150
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: stable-image-core
+  name: Stable Image Core
+  model_id: stable-image-core
+  type: text_to_image
+  status: active
+  endpoint: /v2beta/stable-image/generate/core
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1536x1024
+    - 1024x1536
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 3.0
+    unit: credit
+    currency: USD
+    notes: 3 credits ($0.03) per image
+  rate_limits:
+    requests_per_minute: 150
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 4000
+  last_updated: '2026-03-15'
+- slug: stable-diffusion-xl
+  name: Stable Diffusion XL 1.0
+  model_id: stable-diffusion-xl-1024-v1-0
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/generation/stable-diffusion-xl-1024-v1-0/text-to-image
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 10
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1152x896
+    - 896x1152
+    - 1216x832
+    - 832x1216
+    max_width: 1216
+    max_height: 1216
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.2
+    unit: credit
+    currency: USD
+    notes: 0.2 credits per step (default 30 steps = ~6 credits/$0.06 per image)
+  rate_limits:
+    requests_per_minute: 150
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 7000
+  last_updated: '2026-03-15'
+- slug: stable-video-diffusion
+  name: Stable Video Diffusion
+  model_id: svd
+  type: image_to_video
+  status: deprecated
+  endpoint: /v2beta/image-to-video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 768x768
+    - 1024x576
+    - 576x1024
+    max_width: 1024
+    max_height: 1024
+    max_duration_seconds: 4
+    max_fps: 25
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 20.0
+    unit: credit
+    currency: USD
+    notes: 20 credits per video generation (API no longer available as of July 24, 2025)
+  rate_limits:
+    requests_per_minute: 10
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 2
+  average_latency_ms: 120000
+  last_updated: '2026-03-15'
+- slug: stable-image-upscale
+  name: Stable Image Upscale
+  model_id: esrgan-v1-x2plus
+  type: upscaling
+  status: active
+  endpoint: /v1/generation/esrgan-v1-x2plus/image-to-image
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    resolutions:
+    - variable
+    max_width: 4096
+    max_height: 4096
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.2
+    unit: credit
+    currency: USD
+    notes: 0.2 credits per upscale
+  rate_limits:
+    requests_per_minute: 150
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'

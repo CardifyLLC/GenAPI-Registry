@@ -1,0 +1,221 @@
+slug: azure-openai
+name: Azure OpenAI Service
+description: Microsoft Azure's enterprise deployment of OpenAI models including GPT-Image-1, DALL-E 3, and GPT-Image-1-Mini
+  for image generation, with enterprise security, compliance, and regional availability
+website: https://azure.microsoft.com/en-us/products/ai-services/openai-service
+docs_url: https://learn.microsoft.com/en-us/azure/ai-services/openai
+api_base_url: null
+status: active
+category: enterprise
+auth_method: api_key
+social:
+  twitter: https://x.com/Azure
+  discord: null
+  github: https://github.com/Azure/azure-rest-api-specs
+  blog: https://azure.microsoft.com/en-us/blog
+  changelog: https://learn.microsoft.com/en-us/azure/ai-services/openai/whats-new
+free_tier:
+  available: false
+  details: null
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: gpt-image-1-azure
+  name: GPT Image 1 (Azure)
+  model_id: gpt-image-1
+  type: text_to_image
+  status: active
+  endpoint: /openai/deployments/{deployment-id}/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 32000
+  output:
+    formats:
+    - png
+    - webp
+    - b64_json
+    - url
+    resolutions:
+    - 1024x1024
+    - 1536x1024
+    - 1024x1536
+    - auto
+    max_width: 1536
+    max_height: 1536
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: low
+    price_per_unit: 0.011
+    unit: image
+    currency: USD
+  - tier: standard
+    quality: medium
+    price_per_unit: 0.042
+    unit: image
+    currency: USD
+  - tier: standard
+    quality: high
+    price_per_unit: 0.167
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 20000
+  last_updated: '2026-03-15'
+- slug: gpt-image-1-mini-azure
+  name: GPT Image 1 Mini (Azure)
+  model_id: gpt-image-1-mini
+  type: text_to_image
+  status: active
+  endpoint: /openai/deployments/{deployment-id}/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 32000
+  output:
+    formats:
+    - png
+    - webp
+    - b64_json
+    - url
+    resolutions:
+    - 1024x1024
+    - 1536x1024
+    - 1024x1536
+    - auto
+    max_width: 1536
+    max_height: 1536
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: low
+    price_per_unit: 0.005
+    unit: image
+    currency: USD
+  - tier: standard
+    quality: medium
+    price_per_unit: 0.013
+    unit: image
+    currency: USD
+  - tier: standard
+    quality: high
+    price_per_unit: 0.036
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 12000
+  last_updated: '2026-03-15'
+- slug: dall-e-3-azure
+  name: DALL-E 3 (Azure)
+  model_id: dall-e-3
+  type: text_to_image
+  status: deprecated
+  endpoint: /openai/deployments/{deployment-id}/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 4000
+  output:
+    formats:
+    - png
+    - url
+    resolutions:
+    - 1024x1024
+    - 1792x1024
+    - 1024x1792
+    max_width: 1792
+    max_height: 1792
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.044
+    unit: image
+    currency: USD
+  - tier: standard
+    quality: hd
+    price_per_unit: 0.088
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 6
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+- slug: dall-e-2-azure
+  name: DALL-E 2 (Azure)
+  model_id: dall-e-2
+  type: text_to_image
+  status: deprecated
+  endpoint: /openai/deployments/{deployment-id}/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 1000
+  output:
+    formats:
+    - png
+    - url
+    resolutions:
+    - 256x256
+    - 512x512
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.02
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 6
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'

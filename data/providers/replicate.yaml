@@ -1,0 +1,424 @@
+slug: replicate
+name: Replicate
+description: Cloud platform for running open-source machine learning models via a simple API, hosting thousands of community
+  and official models with per-second compute-based or per-prediction pricing.
+website: https://replicate.com
+docs_url: https://replicate.com/docs
+api_base_url: https://api.replicate.com
+status: active
+category: aggregator
+auth_method: bearer
+social:
+  twitter: https://x.com/replaboratories
+  discord: https://discord.gg/replicate
+  github: https://github.com/replicate
+  blog: https://replicate.com/blog
+  changelog: https://replicate.com/changelog
+  youtube: https://www.youtube.com/@replicate
+  reddit: null
+free_tier:
+  available: true
+  details: Limited free runs available for select models in the 'try-for-free' collection; billing required after free runs
+    exhausted.
+  credits: null
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_second
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: Replicate hosts 1000+ models. Some models use per-second GPU billing, others use fixed per-prediction pricing (official
+    models). Listed prices are estimates based on typical generation times. FLUX.2 models now available.
+models:
+- slug: flux-schnell
+  name: FLUX.1 Schnell
+  model_id: black-forest-labs/flux-schnell
+  type: text_to_image
+  status: active
+  endpoint: /v1/predictions
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - webp
+    - png
+    - jpg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.003
+    unit: image
+    currency: USD
+    notes: Approximately $0.003 per image based on ~1s generation on H100
+  rate_limits:
+    requests_per_minute: 0
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 2000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-schnell
+- slug: sdxl
+  name: Stable Diffusion XL
+  model_id: stability-ai/sdxl
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/predictions
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: true
+    custom_checkpoint: false
+  output:
+    formats:
+    - webp
+    - png
+    - jpg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1152x896
+    - 896x1152
+    - 1216x832
+    - 832x1216
+    max_width: 1216
+    max_height: 1216
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0046
+    unit: second
+    currency: USD
+    notes: A100 40GB GPU at $0.0046/sec, ~7s per image
+  rate_limits:
+    requests_per_minute: 0
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 7000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: stable-diffusion-xl-1024-v1-0
+- slug: stable-video-diffusion
+  name: Stable Video Diffusion
+  model_id: stability-ai/stable-video-diffusion
+  type: image_to_video
+  status: active
+  endpoint: /v1/predictions
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - mp4
+    - gif
+    - url
+    resolutions:
+    - 1024x576
+    - 576x1024
+    max_width: 1024
+    max_height: 1024
+    max_duration_seconds: 4
+    max_fps: 25
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0046
+    unit: second
+    currency: USD
+    notes: A100 40GB GPU at $0.0046/sec, ~120s per video
+  rate_limits:
+    requests_per_minute: 0
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 5
+  average_latency_ms: 120000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: svd
+- slug: real-esrgan
+  name: Real-ESRGAN
+  model_id: nightmareai/real-esrgan
+  type: upscaling
+  status: active
+  endpoint: /v1/predictions
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - url
+    resolutions:
+    - variable
+    max_width: 4096
+    max_height: 4096
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0023
+    unit: second
+    currency: USD
+    notes: T4 GPU at $0.0023/sec, ~5-10s per upscale
+  rate_limits:
+    requests_per_minute: 0
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+  upstream_provider: null
+  upstream_model_id: null
+- slug: rembg
+  name: RemBG (Background Removal)
+  model_id: cjwbw/rembg
+  type: background_removal
+  status: active
+  endpoint: /v1/predictions
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - url
+    resolutions:
+    - variable
+    max_width: 4096
+    max_height: 4096
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0023
+    unit: second
+    currency: USD
+    notes: T4 GPU at $0.0023/sec, ~3-5s per image
+  rate_limits:
+    requests_per_minute: 0
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+  upstream_provider: null
+  upstream_model_id: null
+- slug: flux-2-pro
+  name: FLUX.2 Pro
+  model_id: black-forest-labs/flux-2-pro
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/predictions
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - webp
+    - png
+    - jpg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1440x1080
+    - 1080x1440
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.05
+    unit: image
+    currency: USD
+    notes: Approximately $0.05 per image; supports structured JSON prompting
+  rate_limits:
+    requests_per_minute: 0
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-2-pro
+- slug: flux-2-max
+  name: FLUX.2 Max
+  model_id: black-forest-labs/flux-2-max
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/predictions
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - webp
+    - png
+    - jpg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1440x1080
+    - 1080x1440
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.07
+    unit: image
+    currency: USD
+    notes: Approximately $0.07 per image; highest fidelity FLUX.2 model
+  rate_limits:
+    requests_per_minute: 0
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 10
+  average_latency_ms: 12000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-2-max

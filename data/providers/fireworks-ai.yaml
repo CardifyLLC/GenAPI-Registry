@@ -1,0 +1,254 @@
+slug: fireworks-ai
+name: Fireworks AI
+description: High-performance AI inference platform optimized for speed, offering fast image generation with FLUX, SDXL, and
+  Playground models via an OpenAI-compatible API.
+website: https://fireworks.ai
+docs_url: https://docs.fireworks.ai/guides/image-generation
+api_base_url: https://api.fireworks.ai
+status: active
+category: aggregator
+auth_method: bearer
+social:
+  twitter: https://x.com/FireworksAI_HQ
+  discord: https://discord.gg/mMqQxvFD9A
+  github: https://github.com/fw-ai
+  blog: https://fireworks.ai/blog
+  changelog: null
+  youtube: null
+  reddit: null
+free_tier:
+  available: true
+  details: $1 in free credits on signup; free API access at 10 RPM without payment method; up to 600 RPM with payment method
+  credits: 1
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: 'Fireworks AI emphasizes inference speed. Uses Bearer token auth. Endpoint format: /inference/v1/workflows/accounts/fireworks/models/{model}/text_to_image.
+    Non-Kontext models charged per step; Kontext models flat rate per image. Verify pricing at fireworks.ai/pricing.'
+models:
+- slug: flux-1-schnell
+  name: FLUX.1 Schnell FP8
+  model_id: accounts/fireworks/models/flux-1-schnell-fp8
+  type: text_to_image
+  status: active
+  endpoint: /inference/v1/workflows/accounts/fireworks/models/flux-1-schnell-fp8/text_to_image
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.00035
+    unit: step
+    currency: USD
+    notes: Per step; default 4 steps = ~$0.0014 per image; FP8 quantized for 2x faster inference
+  rate_limits:
+    requests_per_minute: 600
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 1000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-schnell
+- slug: flux-1-dev
+  name: FLUX.1 Dev FP8
+  model_id: accounts/fireworks/models/flux-1-dev-fp8
+  type: text_to_image
+  status: active
+  endpoint: /inference/v1/workflows/accounts/fireworks/models/flux-1-dev-fp8/text_to_image
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: true
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0005
+    unit: step
+    currency: USD
+    notes: Per step; default 28 steps = ~$0.014 per image; supports LoRA fine-tunes
+  rate_limits:
+    requests_per_minute: 600
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 3500
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-dev
+- slug: stable-diffusion-xl
+  name: Stable Diffusion XL
+  model_id: accounts/fireworks/models/stable-diffusion-xl-1024-v1-0
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /inference/v1/workflows/accounts/fireworks/models/stable-diffusion-xl-1024-v1-0/text_to_image
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1152x896
+    - 896x1152
+    - 1216x832
+    - 832x1216
+    max_width: 1216
+    max_height: 1216
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.00013
+    unit: step
+    currency: USD
+    notes: Per step; default 30 steps = ~$0.0039 per image
+  rate_limits:
+    requests_per_minute: 600
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 1000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: stable-diffusion-xl-1024-v1-0
+- slug: playground-v2.5
+  name: Playground v2.5
+  model_id: accounts/fireworks/models/playground-v2-5-1024px-aesthetic
+  type: text_to_image
+  status: active
+  endpoint: /inference/v1/workflows/accounts/fireworks/models/playground-v2-5-1024px-aesthetic/text_to_image
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - url
+    resolutions:
+    - 1024x1024
+    - 1152x896
+    - 896x1152
+    max_width: 1152
+    max_height: 1152
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.00013
+    unit: step
+    currency: USD
+    notes: Per step; aesthetics-tuned SDXL model; ~$0.0039 per 30-step image
+  rate_limits:
+    requests_per_minute: 600
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 1000
+  last_updated: '2026-03-15'
+  upstream_provider: null
+  upstream_model_id: playground-v2.5-1024px-aesthetic

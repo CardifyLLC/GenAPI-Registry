@@ -1,0 +1,149 @@
+slug: civitai
+name: CivitAI
+description: Largest community model marketplace with generation API, offering thousands of community-trained models and daily
+  free Buzz credits
+website: https://civitai.com
+docs_url: https://developer.civitai.com
+api_base_url: https://civitai.com/api/v1
+status: active
+category: marketplace
+auth_method: api_key
+social:
+  twitter: https://x.com/HelloCivitai
+  discord: https://discord.gg/civitai
+  github: https://github.com/civitai
+  blog: https://education.civitai.com
+  changelog: null
+free_tier:
+  available: true
+  details: 100 Blue Buzz for new accounts; daily free Buzz earning opportunities via site engagement and ads
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: civitai-sd15-generation
+  name: Stable Diffusion 1.5 Generation
+  model_id: urn:air:sd1:checkpoint:civitai:{model_id}@{version_id}
+  type: text_to_image
+  status: active
+  endpoint: /v1/consumer/jobs
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: true
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 512x512
+    - 512x768
+    - 768x512
+    max_width: 768
+    max_height: 768
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+- slug: civitai-sdxl-generation
+  name: Stable Diffusion XL Generation
+  model_id: urn:air:sdxl:checkpoint:civitai:{model_id}@{version_id}
+  type: text_to_image
+  status: active
+  endpoint: /v1/consumer/jobs
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: true
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 832x1216
+    - 1216x832
+    max_width: 1216
+    max_height: 1216
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 10
+  average_latency_ms: 20000
+  last_updated: '2026-03-15'
+- slug: civitai-flux-generation
+  name: FLUX Generation
+  model_id: urn:air:flux1:checkpoint:civitai:{model_id}@{version_id}
+  type: text_to_image
+  status: active
+  endpoint: /v1/consumer/jobs
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 768x1344
+    - 1344x768
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 5
+  average_latency_ms: 25000
+  last_updated: '2026-03-15'

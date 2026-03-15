@@ -1,0 +1,114 @@
+slug: comfydeploy
+name: ComfyDeploy
+description: Open-source ComfyUI deployment platform (YC S24) for running, collaborating, and deploying ComfyUI workflows
+  as production-ready APIs with auto-scaling GPUs
+website: https://www.comfydeploy.com
+docs_url: https://docs.comfydeploy.com
+api_base_url: https://api.comfydeploy.com/api
+status: active
+category: workflow
+auth_method: bearer
+social:
+  twitter: https://x.com/comfydeploy
+  discord: https://discord.com/invite/Zrar7yP6MJ
+  github: https://github.com/comfy-deploy
+  blog: https://www.comfydeploy.com/blog
+  changelog: null
+free_tier:
+  available: true
+  details: Pay-as-you-go tier available; pay only for GPU compute used
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: comfydeploy-workflow-run
+  name: ComfyUI Workflow Run (Async)
+  model_id: comfydeploy-workflow-run
+  type: text_to_image
+  status: active
+  endpoint: /run
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: true
+    controlnet: true
+    ip_adapter: true
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    - gif
+    - mp4
+    resolutions:
+    - 512x512
+    - 1024x1024
+    - 1280x720
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: A100 GPU
+    price_per_unit: 0.0
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: null
+  last_updated: '2026-03-15'
+- slug: comfydeploy-workflow-run-sync
+  name: ComfyUI Workflow Run (Sync)
+  model_id: comfydeploy-workflow-run-sync
+  type: text_to_image
+  status: active
+  endpoint: /run/sync
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: true
+    controlnet: true
+    ip_adapter: true
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    - gif
+    - mp4
+    resolutions:
+    - 512x512
+    - 1024x1024
+    - 1280x720
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: A100 GPU
+    price_per_unit: 0.0
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: null
+  last_updated: '2026-03-15'

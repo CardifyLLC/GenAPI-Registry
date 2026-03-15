@@ -1,0 +1,384 @@
+slug: openai
+name: OpenAI
+description: OpenAI's image generation APIs including GPT-Image-1.5, GPT-Image-1, GPT-Image-1-Mini, and legacy DALL-E models,
+  accessible via the OpenAI platform.
+website: https://openai.com
+docs_url: https://platform.openai.com/docs/api-reference/images
+api_base_url: https://api.openai.com
+status: active
+category: first_party
+auth_method: api_key
+social:
+  twitter: https://x.com/OpenAI
+  discord: null
+  github: https://github.com/openai
+  blog: https://openai.com/blog
+  changelog: https://platform.openai.com/docs/changelog
+  youtube: https://www.youtube.com/@OpenAI
+  reddit: https://www.reddit.com/r/OpenAI
+free_tier:
+  available: false
+  details: null
+  credits: null
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: GPT-Image-1.5 is the current flagship model (Dec 2025). GPT-Image-1-Mini offers budget-friendly pricing. DALL-E 3
+    snapshots deprecated Nov 2025, removal scheduled May 12, 2026. Pricing is token-based; per-image estimates are approximate.
+models:
+- slug: dall-e-3
+  name: DALL-E 3
+  model_id: dall-e-3
+  type: text_to_image
+  status: deprecated
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 4000
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1024x1792
+    - 1792x1024
+    max_width: 1792
+    max_height: 1792
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+    notes: 1024x1024 standard quality
+  - tier: standard
+    quality: hd
+    price_per_unit: 0.08
+    unit: image
+    currency: USD
+    notes: 1024x1024 HD quality
+  - tier: large
+    quality: standard
+    price_per_unit: 0.08
+    unit: image
+    currency: USD
+    notes: 1024x1792 or 1792x1024 standard quality
+  - tier: large
+    quality: hd
+    price_per_unit: 0.12
+    unit: image
+    currency: USD
+    notes: 1024x1792 or 1792x1024 HD quality
+  rate_limits:
+    requests_per_minute: 7
+    requests_per_day: 0
+    images_per_minute: 7
+    concurrent_requests: 0
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+- slug: dall-e-2
+  name: DALL-E 2
+  model_id: dall-e-2
+  type: text_to_image
+  types:
+  - text_to_image
+  - inpainting
+  - image_to_image
+  status: deprecated
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 1000
+    batch_size_max: 10
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - url
+    - b64_json
+    resolutions:
+    - 256x256
+    - 512x512
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.02
+    unit: image
+    currency: USD
+    notes: 1024x1024
+  - tier: medium
+    quality: standard
+    price_per_unit: 0.018
+    unit: image
+    currency: USD
+    notes: 512x512
+  - tier: small
+    quality: standard
+    price_per_unit: 0.016
+    unit: image
+    currency: USD
+    notes: 256x256
+  rate_limits:
+    requests_per_minute: 50
+    requests_per_day: 0
+    images_per_minute: 50
+    concurrent_requests: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: gpt-image-1
+  name: GPT-Image-1
+  model_id: gpt-image-1
+  type: text_to_image
+  types:
+  - text_to_image
+  - inpainting
+  - image_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - webp
+    - jpg
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1024x1536
+    - 1536x1024
+    - auto
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: low
+    quality: low
+    price_per_unit: 0.011
+    unit: image
+    currency: USD
+    notes: 1024x1024 low quality, approximate token-based cost
+  - tier: medium
+    quality: medium
+    price_per_unit: 0.042
+    unit: image
+    currency: USD
+    notes: 1024x1024 medium quality, approximate token-based cost
+  - tier: high
+    quality: high
+    price_per_unit: 0.167
+    unit: image
+    currency: USD
+    notes: 1024x1024 high quality, approximate token-based cost
+  rate_limits:
+    requests_per_minute: 15
+    requests_per_day: 0
+    images_per_minute: 15
+    concurrent_requests: 0
+  average_latency_ms: 20000
+  last_updated: '2026-03-15'
+- slug: gpt-image-1-mini
+  name: GPT-Image-1 Mini
+  model_id: gpt-image-1-mini
+  type: text_to_image
+  types:
+  - text_to_image
+  - inpainting
+  - image_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - webp
+    - jpg
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1024x1536
+    - 1536x1024
+    - auto
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: low
+    quality: low
+    price_per_unit: 0.005
+    unit: image
+    currency: USD
+    notes: 1024x1024 low quality, ~55-78% cheaper than gpt-image-1
+  - tier: medium
+    quality: medium
+    price_per_unit: 0.019
+    unit: image
+    currency: USD
+    notes: 1024x1024 medium quality, approximate token-based cost
+  - tier: high
+    quality: high
+    price_per_unit: 0.036
+    unit: image
+    currency: USD
+    notes: 1024x1024 high quality, approximate token-based cost
+  rate_limits:
+    requests_per_minute: 15
+    requests_per_day: 0
+    images_per_minute: 15
+    concurrent_requests: 0
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+- slug: gpt-image-1-5
+  name: GPT-Image-1.5
+  model_id: gpt-image-1.5
+  type: text_to_image
+  types:
+  - text_to_image
+  - inpainting
+  - image_to_image
+  status: active
+  endpoint: /v1/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - webp
+    - jpeg
+    - url
+    - b64_json
+    resolutions:
+    - 1024x1024
+    - 1024x1536
+    - 1536x1024
+    - auto
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: true
+  pricing:
+  - tier: low
+    quality: low
+    price_per_unit: 0.01
+    unit: image
+    currency: USD
+    notes: 1024x1024 low quality, ~20% cheaper than gpt-image-1
+  - tier: medium
+    quality: medium
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+    notes: 1024x1024 medium quality, approximate token-based cost
+  - tier: high
+    quality: high
+    price_per_unit: 0.17
+    unit: image
+    currency: USD
+    notes: 1024x1024 high quality, approximate token-based cost
+  rate_limits:
+    requests_per_minute: 15
+    requests_per_day: 0
+    images_per_minute: 15
+    concurrent_requests: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'

@@ -1,0 +1,218 @@
+slug: midjourney
+name: Midjourney
+description: Pioneering AI image generation platform known for highly artistic and stylized outputs, accessed via Discord
+  bot and web editor; no official public REST API as of March 2026
+website: https://midjourney.com
+docs_url: https://docs.midjourney.com
+api_base_url: null
+status: active
+category: first_party
+auth_method: none
+social:
+  twitter: https://twitter.com/midjourney
+  discord: https://discord.gg/midjourney
+  github: null
+  blog: https://updates.midjourney.com
+  changelog: https://www.midjourney.com/updates
+free_tier:
+  available: false
+  details: No free tier available as of 2026; all plans require a paid subscription
+pricing_model: subscription
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: 'Midjourney does NOT have an official public developer REST API as of March 2026. All image generation is accessed
+    via Discord bot commands or the Midjourney web editor. Third-party unofficial API wrappers exist but violate Midjourney''s
+    Terms of Service. An official API may be in development but has not been publicly released.
+
+    '
+models:
+- slug: midjourney-v7
+  name: Midjourney v7
+  model_id: midjourney-v7
+  type: text_to_image
+  status: active
+  endpoint: /imagine
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 6000
+  output:
+    formats:
+    - png
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1456x816
+    - 816x1456
+    - 1344x768
+    - 768x1344
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: basic
+    quality: standard
+    price_per_unit: 10.0
+    unit: request
+    currency: USD
+    notes: ~200 images/month (3.3 hrs fast GPU time)
+  - tier: standard
+    quality: standard
+    price_per_unit: 30.0
+    unit: request
+    currency: USD
+    notes: Unlimited images in Relax mode; 15 hrs fast GPU time
+  - tier: pro
+    quality: standard
+    price_per_unit: 60.0
+    unit: request
+    currency: USD
+    notes: 30 hrs fast GPU time; includes Stealth Mode for private images
+  - tier: mega
+    quality: standard
+    price_per_unit: 120.0
+    unit: request
+    currency: USD
+    notes: 60 hrs fast GPU time
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 20000
+  last_updated: '2026-03-15'
+- slug: midjourney-v7-draft
+  name: Midjourney v7 Draft Mode
+  model_id: midjourney-v7-draft
+  type: text_to_image
+  status: active
+  endpoint: /imagine
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 6000
+  output:
+    formats:
+    - png
+    - webp
+    resolutions:
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: draft
+    price_per_unit: 0.0
+    unit: request
+    currency: USD
+    notes: Half the GPU cost of standard V7 generation
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+- slug: midjourney-v7-upscale
+  name: Midjourney v7 Upscale
+  model_id: midjourney-v7-upscale
+  type: upscaling
+  status: active
+  endpoint: /imagine
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - webp
+    resolutions:
+    - 2048x2048
+    - 4096x4096
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0
+    unit: request
+    currency: USD
+    notes: Consumes GPU time from subscription plan
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+- slug: midjourney-v6-1
+  name: Midjourney v6.1
+  model_id: midjourney-v6-1
+  type: text_to_image
+  status: active
+  endpoint: /imagine
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 6000
+  output:
+    formats:
+    - png
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1456x816
+    - 816x1456
+    - 1344x768
+    - 768x1344
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0
+    unit: request
+    currency: USD
+    notes: Consumes GPU time from subscription plan; select via --v 6.1 parameter
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 30000
+  last_updated: '2026-03-15'

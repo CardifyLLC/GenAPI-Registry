@@ -1,0 +1,202 @@
+slug: pika-labs
+name: Pika Labs
+description: AI video generation and editing platform offering text-to-video, image-to-video, Pikaframes (keyframe transitions),
+  and Pikascenes via fal.ai-hosted API. Supports up to 10-second 1080p video generation.
+website: https://pika.art
+docs_url: https://pika.art/api
+api_base_url: https://fal.ai/models/fal-ai/pika
+status: active
+category: first_party
+auth_method: api_key
+social:
+  twitter: https://twitter.com/pika_labs
+  discord: https://discord.gg/pika
+  github: null
+  blog: https://pika.art/blog
+  changelog: null
+free_tier:
+  available: true
+  details: 80 free credits on signup with Pika watermark; daily credit refresh for free-tier users
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: pika-2.2-text-to-video
+  name: Pika 2.2 Text to Video
+  model_id: fal-ai/pika/v2.2/text-to-video
+  type: text_to_video
+  status: active
+  endpoint: /fal-ai/pika/v2.2/text-to-video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 1920x1080
+    max_width: 1920
+    max_height: 1080
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: 720p
+    quality: standard
+    price_per_unit: 0.2
+    unit: second
+    currency: USD
+  - tier: 1080p
+    quality: high
+    price_per_unit: 0.45
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 60000
+  last_updated: '2026-03-15'
+- slug: pika-2.2-image-to-video
+  name: Pika 2.2 Image to Video
+  model_id: fal-ai/pika/v2.2/image-to-video
+  type: image_to_video
+  status: active
+  endpoint: /fal-ai/pika/v2.2/image-to-video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 1920x1080
+    max_width: 1920
+    max_height: 1080
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: 720p
+    quality: standard
+    price_per_unit: 0.2
+    unit: second
+    currency: USD
+  - tier: 1080p
+    quality: high
+    price_per_unit: 0.45
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 60000
+  last_updated: '2026-03-15'
+- slug: pika-2.2-pikaframes
+  name: Pika 2.2 Pikaframes
+  model_id: fal-ai/pika/v2.2/pikaframes
+  type: image_to_video
+  status: active
+  endpoint: /fal-ai/pika/v2.2/pikaframes
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 1920x1080
+    max_width: 1920
+    max_height: 1080
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: 720p
+    quality: standard
+    price_per_unit: 0.04
+    unit: second
+    currency: USD
+  - tier: 1080p
+    quality: high
+    price_per_unit: 0.06
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 90000
+  last_updated: '2026-03-15'
+- slug: pika-2.2-pikascenes
+  name: Pika 2.2 Pikascenes
+  model_id: fal-ai/pika/v2.2/pikascenes
+  type: image_to_video
+  status: active
+  endpoint: /fal-ai/pika/v2.2/pikascenes
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 1920x1080
+    max_width: 1920
+    max_height: 1080
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: 720p
+    quality: standard
+    price_per_unit: 0.2
+    unit: second
+    currency: USD
+  - tier: 1080p
+    quality: high
+    price_per_unit: 0.45
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 90000
+  last_updated: '2026-03-15'

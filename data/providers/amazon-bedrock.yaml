@@ -1,0 +1,283 @@
+slug: amazon-bedrock
+name: Amazon Bedrock
+description: AWS managed service providing access to foundation models including Amazon Nova Canvas for image generation,
+  Nova Reel for video generation, Titan Image Generator, and Stability AI models
+website: https://aws.amazon.com/bedrock
+docs_url: https://docs.aws.amazon.com/bedrock/latest/userguide
+api_base_url: null
+status: active
+category: enterprise
+auth_method: api_key
+social:
+  twitter: https://x.com/awscloud
+  discord: null
+  github: https://github.com/aws
+  blog: https://aws.amazon.com/blogs/machine-learning
+  changelog: https://aws.amazon.com/about-aws/whats-new
+free_tier:
+  available: true
+  details: AWS Free Tier eligible for limited Titan Image Generator usage
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: nova-canvas
+  name: Amazon Nova Canvas
+  model_id: amazon.nova-canvas-v1:0
+  type: text_to_image
+  status: active
+  endpoint: /model/amazon.nova-canvas-v1:0/invoke
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: true
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1024
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1408x768
+    - 768x1408
+    - 1280x720
+    - 720x1280
+    - 2048x2048
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  - tier: standard
+    quality: premium
+    price_per_unit: 0.06
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: nova-canvas-inpainting
+  name: Amazon Nova Canvas Inpainting
+  model_id: amazon.nova-canvas-v1:0
+  type: inpainting
+  status: active
+  endpoint: /model/amazon.nova-canvas-v1:0/invoke
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1024
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1408x768
+    - 768x1408
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 12000
+  last_updated: '2026-03-15'
+- slug: nova-canvas-background-removal
+  name: Amazon Nova Canvas Background Removal
+  model_id: amazon.nova-canvas-v1:0
+  type: background_removal
+  status: active
+  endpoint: /model/amazon.nova-canvas-v1:0/invoke
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - 1024x1024
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: nova-reel
+  name: Amazon Nova Reel
+  model_id: amazon.nova-reel-v1:1
+  type: text_to_video
+  status: active
+  endpoint: /async-invoke
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 512
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    max_width: 1280
+    max_height: 720
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.08
+    unit: second
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 180000
+  last_updated: '2026-03-15'
+- slug: titan-image-generator-v2
+  name: Titan Image Generator v2
+  model_id: amazon.titan-image-generator-v2:0
+  type: text_to_image
+  status: active
+  endpoint: /model/amazon.titan-image-generator-v2:0/invoke
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 512
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1408x768
+    - 768x1408
+    - 1152x896
+    - 896x1152
+    max_width: 1408
+    max_height: 1408
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.01
+    unit: image
+    currency: USD
+  - tier: premium
+    quality: standard
+    price_per_unit: 0.012
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 12000
+  last_updated: '2026-03-15'
+- slug: stability-sdxl-1.0-bedrock
+  name: Stability SDXL 1.0 (via Bedrock)
+  model_id: stability.stable-diffusion-xl-v1
+  type: text_to_image
+  status: deprecated
+  endpoint: /model/stability.stable-diffusion-xl-v1/invoke
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1024x1024
+    - 1344x768
+    - 768x1344
+    - 1152x896
+    - 896x1152
+    max_width: 1344
+    max_height: 1344
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'

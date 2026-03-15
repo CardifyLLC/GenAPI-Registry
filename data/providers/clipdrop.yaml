@@ -1,0 +1,343 @@
+slug: clipdrop
+name: Clipdrop
+description: AI-powered image editing APIs now owned by Jasper (acquired from Stability AI in Feb 2024), offering background
+  removal, cleanup, reimagine, upscale, text-to-image, uncrop, and remove-text capabilities
+website: https://clipdrop.co
+docs_url: https://clipdrop.co/apis
+api_base_url: https://clipdrop-api.co
+status: active
+category: first_party
+auth_method: api_key
+social:
+  twitter: https://twitter.com/clipaboratory
+  discord: null
+  github: null
+  blog: null
+  changelog: null
+free_tier:
+  available: true
+  details: 100 free API credits for development and debugging after login; once consumed, contact Jasper.ai for more credits
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: 'Clipdrop was acquired by Jasper from Stability AI on February 20, 2024. The API remains active but new credit purchases
+    require contacting Jasper. Enterprise customers access Clipdrop through the Jasper API. Consumer-facing tools remain available
+    at clipdrop.co.
+
+    '
+models:
+- slug: clipdrop-remove-background
+  name: Remove Background
+  model_id: remove-background
+  type: background_removal
+  status: active
+  endpoint: /remove-background/v1
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - up to 4096x4096
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+    notes: 1 credit per image; contact Jasper for credit pricing
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 2000
+  last_updated: '2026-03-15'
+- slug: clipdrop-cleanup
+  name: Cleanup
+  model_id: cleanup
+  type: inpainting
+  status: active
+  endpoint: /cleanup/v1
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - up to 4096x4096
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+    notes: 3 credits per image; contact Jasper for credit pricing
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+- slug: clipdrop-reimagine
+  name: Reimagine
+  model_id: reimagine
+  type: image_to_image
+  status: active
+  endpoint: /reimagine/v1/reimagine
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - 1024x1024
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+    notes: 2 credits per image; built on Stability's Stable unCLIP
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+- slug: clipdrop-upscale
+  name: Image Upscaling
+  model_id: image-upscaling
+  type: upscaling
+  status: active
+  endpoint: /image-upscaling/v1/upscale
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - up to 4096x4096
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+    notes: 1 credit per image
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+- slug: clipdrop-text-to-image
+  name: Text to Image
+  model_id: text-to-image
+  type: text_to_image
+  status: active
+  endpoint: /text-to-image/v1
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: 1000
+  output:
+    formats:
+    - png
+    resolutions:
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+    notes: Credits consumed per generation; contact Jasper for pricing
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 4000
+  last_updated: '2026-03-15'
+- slug: clipdrop-remove-text
+  name: Remove Text
+  model_id: remove-text
+  type: inpainting
+  status: active
+  endpoint: /remove-text/v1
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - up to 4096x4096
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+    notes: Credits consumed per generation
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+- slug: clipdrop-uncrop
+  name: Uncrop
+  model_id: uncrop
+  type: outpainting
+  status: active
+  endpoint: /uncrop/v1
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - up to 4096x4096
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+    notes: Credits consumed per generation
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+- slug: clipdrop-sketch-to-image
+  name: Sketch to Image
+  model_id: sketch-to-image
+  type: image_to_image
+  status: active
+  endpoint: /sketch-to-image/v1/sketch-to-image
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    resolutions:
+    - 1024x1024
+    max_width: 1024
+    max_height: 1024
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.0
+    unit: credit
+    currency: USD
+    notes: Credits consumed per generation
+  rate_limits:
+    requests_per_minute: 60
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'

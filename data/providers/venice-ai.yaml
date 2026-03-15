@@ -1,0 +1,252 @@
+slug: venice-ai
+name: Venice AI
+description: Privacy-focused, uncensored AI platform offering image generation via an OpenAI-compatible API with no data retention
+  and anonymous usage
+website: https://venice.ai
+docs_url: https://docs.venice.ai
+api_base_url: https://api.venice.ai/api/v1
+status: active
+category: aggregator
+auth_method: bearer
+social:
+  twitter: https://twitter.com/tryvenice
+  discord: https://discord.gg/venice
+  github: https://github.com/veniceai/api-docs
+  blog: https://venice.ai/blog
+  changelog: https://featurebase.venice.ai/changelog
+free_tier:
+  available: true
+  details: Free plan includes 15 image prompts per day with base models; free tier API access included; content moderation
+    applied to free-tier requests
+pricing_model: subscription
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: fluently-xl
+  name: Fluently XL
+  model_id: fluently-xl
+  type: text_to_image
+  status: active
+  endpoint: /image/generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1280x720
+    - 720x1280
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: pro_subscription
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Included in Pro subscription; per-image pricing for API usage may apply
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+- slug: flux-2-max
+  name: Flux 2 Max
+  model_id: flux-2-max
+  type: text_to_image
+  status: active
+  endpoint: /image/generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1280x720
+    - 720x1280
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: pro_subscription
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Included in Pro subscription
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: qwen-image
+  name: Qwen Image
+  model_id: qwen-image
+  type: text_to_image
+  status: active
+  endpoint: /image/generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: 1000
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1280x720
+    - 720x1280
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: pro_subscription
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Replaced flux-dev as of Oct 2025
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: nano-banana-pro
+  name: Nano Banana Pro
+  model_id: nano-banana-pro
+  type: text_to_image
+  status: active
+  endpoint: /image/generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1280x720
+    - 720x1280
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Pay-per-use model available to all users
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 6000
+  last_updated: '2026-03-15'
+- slug: seedream-4-5
+  name: Seedream 4.5
+  model_id: seedream-4.5
+  type: text_to_image
+  status: active
+  endpoint: /image/generate
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1280x720
+    - 720x1280
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.0
+    unit: image
+    currency: USD
+    notes: Pay-per-use image model
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'

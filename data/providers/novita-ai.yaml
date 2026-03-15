@@ -1,0 +1,199 @@
+slug: novita-ai
+name: NovitaAI
+description: AI cloud platform offering 200+ AI models via API including image generation, video, LLMs, and GPU instances
+  with pay-as-you-go pricing
+website: https://novita.ai
+docs_url: https://novita.ai/docs/get-started/quickstart.html
+api_base_url: https://api.novita.ai/v3
+status: active
+category: aggregator
+auth_method: bearer
+social:
+  twitter: https://x.com/novita_labs
+  discord: https://discord.com/invite/Mqx7nWYzDF
+  github: https://github.com/novitalabs
+  blog: https://blogs.novita.ai
+  changelog: null
+free_tier:
+  available: true
+  details: Free trial credits for new users; default API key created on first login
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: novita-txt2img
+  name: Text to Image
+  model_id: novita-txt2img
+  type: text_to_image
+  status: active
+  endpoint: /async/txt2img
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: true
+    ip_adapter: true
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 512x512
+    - 512x768
+    - 768x512
+    - 1024x1024
+    - 832x1216
+    - 1216x832
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: sd15
+    price_per_unit: 0.0015
+    unit: image
+    currency: USD
+  - tier: standard
+    quality: sdxl
+    price_per_unit: 0.004
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+- slug: novita-img2img
+  name: Image to Image
+  model_id: novita-img2img
+  type: image_to_image
+  status: active
+  endpoint: /async/img2img
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: true
+    ip_adapter: true
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 512x512
+    - 1024x1024
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.004
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 6000
+  last_updated: '2026-03-15'
+- slug: novita-upscale
+  name: Image Upscale
+  model_id: novita-upscale
+  type: upscaling
+  status: active
+  endpoint: /async/upscale
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: false
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: false
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 2048x2048
+    - 4096x4096
+    max_width: 4096
+    max_height: 4096
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.005
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: novita-inpainting
+  name: Inpainting
+  model_id: novita-inpainting
+  type: inpainting
+  status: active
+  endpoint: /async/img2img-inpainting
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: true
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    - webp
+    resolutions:
+    - 512x512
+    - 1024x1024
+    max_width: 2048
+    max_height: 2048
+  content_policy:
+    nsfw_allowed: true
+    safety_filter: false
+  pricing:
+  - tier: standard
+    quality: null
+    price_per_unit: 0.004
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 6000
+  last_updated: '2026-03-15'

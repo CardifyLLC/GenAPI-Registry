@@ -1,0 +1,458 @@
+slug: black-forest-labs
+name: Black Forest Labs
+description: Black Forest Labs, the creators of FLUX, offering state-of-the-art text-to-image and image editing models including
+  FLUX.2 (Max, Pro, Klein), FLUX.1 Pro/Dev/Schnell, and FLUX Kontext via their own API.
+website: https://bfl.ai
+docs_url: https://docs.bfl.ml/
+api_base_url: https://api.bfl.ai
+status: active
+category: first_party
+auth_method: api_key
+social:
+  twitter: https://x.com/bfl_ml
+  discord: null
+  github: https://github.com/black-forest-labs
+  blog: https://blackforestlabs.ai/blog
+  changelog: null
+  youtube: null
+  reddit: null
+free_tier:
+  available: false
+  details: null
+  credits: null
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: 'FLUX.1 Schnell is Apache 2.0 open-source via Hugging Face. FLUX.2 uses megapixel-based pricing. Regional endpoints
+    available: api.eu.bfl.ai (EU/GDPR), api.us.bfl.ai (US). Pay-as-you-go pricing for all models.'
+models:
+- slug: flux-1-pro
+  name: FLUX.1 Pro
+  model_id: flux-pro
+  type: text_to_image
+  status: active
+  endpoint: /v1/flux-pro
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpg
+    - png
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1440x1080
+    - 1080x1440
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.05
+    unit: image
+    currency: USD
+    notes: Per image generation
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: flux-1.1-pro
+  name: FLUX1.1 Pro
+  model_id: flux-pro-1.1
+  type: text_to_image
+  status: active
+  endpoint: /v1/flux-pro-1.1
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpg
+    - png
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1440x1080
+    - 1080x1440
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+    notes: Per image generation, faster than FLUX.1 Pro
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 6000
+  last_updated: '2026-03-15'
+- slug: flux-1-dev
+  name: FLUX.1 Dev
+  model_id: flux-dev
+  type: text_to_image
+  status: active
+  endpoint: /v1/flux-dev
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpg
+    - png
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.025
+    unit: image
+    currency: USD
+    notes: Non-commercial distilled model
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 10000
+  last_updated: '2026-03-15'
+- slug: flux-1-schnell
+  name: FLUX.1 Schnell
+  model_id: flux-schnell
+  type: text_to_image
+  status: active
+  endpoint: /v1/flux-schnell
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpg
+    - png
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.003
+    unit: image
+    currency: USD
+    notes: Apache 2.0 licensed, fastest FLUX model
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+- slug: flux-2-max
+  name: FLUX.2 Max
+  model_id: flux-2-max
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/flux-2-max
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpg
+    - png
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1440x1080
+    - 1080x1440
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.07
+    unit: megapixel
+    currency: USD
+    notes: First generated megapixel $0.07; each subsequent megapixel $0.03. Input images $0.03/megapixel.
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 12000
+  last_updated: '2026-03-15'
+- slug: flux-2-pro
+  name: FLUX.2 Pro
+  model_id: flux-2-pro
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/flux-2-pro
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpg
+    - png
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    - 1440x1080
+    - 1080x1440
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.05
+    unit: megapixel
+    currency: USD
+    notes: Megapixel-based pricing; supports structured JSON prompting
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'
+- slug: flux-2-klein-4b
+  name: FLUX.2 Klein 4B
+  model_id: flux-2-klein-4b
+  type: text_to_image
+  status: active
+  endpoint: /v1/flux-2-klein-4b
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpg
+    - png
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.014
+    unit: megapixel
+    currency: USD
+    notes: First generated megapixel $0.014; each subsequent megapixel $0.001. Most affordable FLUX.2 model.
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 3000
+  last_updated: '2026-03-15'
+- slug: flux-kontext
+  name: FLUX Kontext
+  model_id: flux-kontext
+  type: image_to_image
+  types:
+  - image_to_image
+  - text_to_image
+  status: active
+  endpoint: /v1/flux-kontext
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 1
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - jpg
+    - png
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.04
+    unit: image
+    currency: USD
+    notes: In-context image editing; edit existing images via text instructions without finetuning
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 8000
+  last_updated: '2026-03-15'

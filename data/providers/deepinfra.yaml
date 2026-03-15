@@ -1,0 +1,315 @@
+slug: deepinfra
+name: DeepInfra
+description: Cost-effective serverless AI inference platform offering some of the lowest prices for open-source image generation
+  models including FLUX, SDXL, and more.
+website: https://deepinfra.com
+docs_url: https://deepinfra.com/docs
+api_base_url: https://api.deepinfra.com
+status: active
+category: aggregator
+auth_method: bearer
+social:
+  twitter: https://x.com/DeepInfra
+  discord: https://discord.gg/deepinfra
+  github: https://github.com/deepinfra
+  blog: https://deepinfra.com/blog
+  changelog: null
+  youtube: null
+  reddit: null
+free_tier:
+  available: true
+  details: Free account creation; requires payment method or prepay to use services; DeepStart startup program offers up to
+    1B tokens free inference
+  credits: null
+  daily_limit: null
+  monthly_limit: null
+pricing_model: per_generation
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+  notes: DeepInfra uses Bearer token auth. OpenAI-compatible endpoint at /v1/openai/images/generations. Also supports dedicated
+    inference endpoints. Verify current pricing at deepinfra.com/pricing.
+models:
+- slug: flux-1-schnell
+  name: FLUX.1 Schnell
+  model_id: black-forest-labs/FLUX-1-schnell
+  type: text_to_image
+  status: active
+  endpoint: /v1/openai/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.015
+    unit: image
+    currency: USD
+    notes: Per image at 1024x1024; pricing scales with resolution
+  rate_limits:
+    requests_per_minute: 120
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 2000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-schnell
+- slug: flux-1-dev
+  name: FLUX.1 Dev
+  model_id: black-forest-labs/FLUX-1-dev
+  type: text_to_image
+  status: active
+  endpoint: /v1/openai/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: true
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    - url
+    resolutions:
+    - 1024x1024
+    - 1024x768
+    - 768x1024
+    max_width: 1440
+    max_height: 1440
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: false
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.02
+    unit: image
+    currency: USD
+    notes: Per image at 1024x1024; supports LoRA; pricing scales with resolution
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-dev
+- slug: stable-diffusion-xl
+  name: Stable Diffusion XL
+  model_id: stability-ai/sdxl
+  type: text_to_image
+  types:
+  - text_to_image
+  - image_to_image
+  status: active
+  endpoint: /v1/openai/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    - url
+    resolutions:
+    - 1024x1024
+    - 1152x896
+    - 896x1152
+    - 1216x832
+    - 832x1216
+    max_width: 1216
+    max_height: 1216
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.008
+    unit: image
+    currency: USD
+    notes: Per image; among the cheapest SDXL inference
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 4000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: stable-diffusion-xl-base-1.0
+- slug: sd3-medium
+  name: Stable Diffusion 3 Medium
+  model_id: stabilityai/sd3-medium
+  type: text_to_image
+  status: active
+  endpoint: /v1/openai/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: true
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    - url
+    resolutions:
+    - 1024x1024
+    - 1536x1024
+    - 1024x1536
+    max_width: 1536
+    max_height: 1536
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.03
+    unit: image
+    currency: USD
+    notes: Per image
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 6000
+  last_updated: '2026-03-15'
+  upstream_provider: stability-ai
+  upstream_model_id: sd3-medium
+- slug: flux-2-pro
+  name: FLUX 2 Pro
+  model_id: black-forest-labs/FLUX-2-pro
+  type: text_to_image
+  status: active
+  endpoint: /v1/openai/images/generations
+  method: POST
+  async_mode: false
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+    batch_size_max: 4
+    custom_lora: false
+    custom_checkpoint: false
+  output:
+    formats:
+    - png
+    - jpeg
+    - webp
+    - url
+    resolutions:
+    - 1024x1024
+    - 1920x1080
+    - 1080x1920
+    - 2048x2048
+    max_width: 2048
+    max_height: 2048
+    max_duration_seconds: null
+    max_fps: null
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+    watermark: false
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.014
+    unit: image
+    currency: USD
+    notes: Per image at 1024x1024; scales with image dimensions
+  rate_limits:
+    requests_per_minute: 60
+    requests_per_day: 0
+    images_per_minute: 0
+    concurrent_requests: 0
+  average_latency_ms: 5000
+  last_updated: '2026-03-15'
+  upstream_provider: black-forest-labs
+  upstream_model_id: flux-2-pro

@@ -1,0 +1,194 @@
+slug: runway-ml
+name: Runway ML
+description: AI-powered creative tools platform specializing in video generation with Gen-4 Turbo and Gen-3 Alpha, offering
+  text-to-video, image-to-video, and text-to-image capabilities via API
+website: https://runwayml.com
+docs_url: https://docs.dev.runwayml.com
+api_base_url: https://api.dev.runwayml.com
+status: active
+category: first_party
+auth_method: bearer
+social:
+  twitter: https://twitter.com/runwayml
+  discord: https://discord.gg/runwayml
+  github: https://github.com/runwayml
+  blog: https://runwayml.com/blog
+  changelog: https://runwayml.com/changelog
+free_tier:
+  available: true
+  details: 125 free credits on signup for new users
+pricing_model: credits
+meta:
+  last_verified: '2026-03-15'
+  added_date: '2026-03-15'
+  contributors:
+  - genapi-bot
+models:
+- slug: gen4-turbo-image-to-video
+  name: Gen-4 Turbo Image to Video
+  model_id: gen4_turbo
+  type: image_to_video
+  status: active
+  endpoint: /v1/image_to_video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 720x1280
+    - 960x960
+    - 1584x672
+    - 1104x832
+    - 832x1104
+    max_width: 1584
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.05
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 60000
+  last_updated: '2026-03-15'
+- slug: gen4-turbo-text-to-video
+  name: Gen-4 Turbo Text to Video
+  model_id: gen4_turbo
+  type: text_to_video
+  status: active
+  endpoint: /v1/text_to_video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x720
+    - 720x1280
+    - 960x960
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.05
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 60000
+  last_updated: '2026-03-15'
+- slug: gen4-image
+  name: Gen-4 Image
+  model_id: gen4_image
+  type: text_to_image
+  status: active
+  endpoint: /v1/text_to_image
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: false
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - png
+    - jpg
+    resolutions:
+    - 1280x720
+    - 720x1280
+    - 1024x1024
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: 720p
+    quality: standard
+    price_per_unit: 0.05
+    unit: image
+    currency: USD
+  - tier: 1080p
+    quality: high
+    price_per_unit: 0.08
+    unit: image
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 15000
+  last_updated: '2026-03-15'
+- slug: gen3-alpha-turbo-image-to-video
+  name: Gen-3 Alpha Turbo Image to Video
+  model_id: gen3a_turbo
+  type: image_to_video
+  status: active
+  endpoint: /v1/image_to_video
+  method: POST
+  async_mode: true
+  input:
+    text_prompt: true
+    negative_prompt: false
+    reference_image: true
+    mask_image: false
+    depth_map: false
+    controlnet: false
+    ip_adapter: false
+    seed: true
+    prompt_max_length: null
+  output:
+    formats:
+    - mp4
+    resolutions:
+    - 1280x768
+    - 768x1280
+    max_width: 1280
+    max_height: 1280
+  content_policy:
+    nsfw_allowed: false
+    safety_filter: true
+  pricing:
+  - tier: standard
+    quality: standard
+    price_per_unit: 0.05
+    unit: credit
+    currency: USD
+  rate_limits:
+    requests_per_minute: 0
+  average_latency_ms: 90000
+  last_updated: '2026-03-15'
